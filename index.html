@@ -55,6 +55,9 @@ img{display:block;max-width:100%}
   font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;line-height:1;
   transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease)}
 .pill:hover{background:var(--bone);color:var(--green);border-color:var(--bone)}
+.top{transition:transform .55s var(--ease),opacity .45s ease}
+.top.is-hidden{transform:translateY(-150%);opacity:0}
+section{scroll-margin-top:96px}
 .pill--mark{font-family:var(--serif);font-size:1.02rem;letter-spacing:.01em;text-transform:none;padding:.4em 1.05em .46em}
 .pill .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
 
@@ -490,6 +493,16 @@ img{display:block;max-width:100%}
     window.addEventListener('resize', parallax, {passive:true});
     parallax();
   }
+
+  // hide the top bar on the way down, bring it back on the way up
+  var topbar = document.querySelector('.top');
+  var lastY = window.pageYOffset || 0;
+  window.addEventListener('scroll', function(){
+    var y = window.pageYOffset || document.documentElement.scrollTop;
+    if(y > 140 && y > lastY + 6){ topbar.classList.add('is-hidden'); }
+    else if(y < lastY - 6 || y < 140){ topbar.classList.remove('is-hidden'); }
+    lastY = y;
+  }, {passive:true});
 
   // signup
   var form = document.getElementById('signup');
