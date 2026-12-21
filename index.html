@@ -7,9 +7,9 @@
 <meta name="theme-color" content="#0C2A21">
 <script>document.documentElement.className+=" js";</script>
 <title>Hybrid · 250 ml botanical energy, Mumbai</title>
-<meta name="description" content="Hybrid is a 250 ml can of lightly sparkling botanical energy. Zero sugar, 80 mg caffeine, made in small batches in Mumbai.">
+<meta name="description" content="Hybrid is a 250 ml can of lightly sparkling botanical energy for training days. Zero sugar, 80 mg caffeine from green tea, six ingredients, made in small batches in Mumbai.">
 <meta property="og:title" content="Hybrid · 250 ml">
-<meta property="og:description" content="A 250 ml can of lightly sparkling botanical energy. Zero sugar, 80 mg caffeine, made in small batches in Mumbai.">
+<meta property="og:description" content="250 ml of botanical energy for training days. Zero sugar, 80 mg caffeine from green tea, six ingredients, made in Mumbai.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230C2A21'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23F3EEE2' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
 <style>
@@ -50,6 +50,10 @@
   --stage-1:#3F2622;
   --stage-2:#220D09;
   --stage-3:#150806;
+  --plate-body:#240E0A;
+  --plate-ink:#F5EEDE;
+  --plate-band:#D7BC7F;
+  --plate-bandink:#280F0B;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -80,6 +84,7 @@ img{display:block;max-width:100%}
 .top{transition:transform .55s var(--ease),opacity .45s ease}
 .top.is-hidden{transform:translateY(-150%);opacity:0}
 section{scroll-margin-top:96px}
+.top__nav{display:flex;align-items:center;gap:8px}
 .pill--mark{font-family:var(--serif);font-size:1.02rem;letter-spacing:.01em;text-transform:none;padding:.4em 1.05em .46em}
 .pill .dot{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
 
@@ -221,7 +226,7 @@ section{scroll-margin-top:96px}
 
 /* ---- can + editor ---- */
 /* ---- the can (vector pack concept) ---- */
-.frame--can{aspect-ratio:4/5;background:
+.frame--can{aspect-ratio:2/3;background:
   radial-gradient(120% 78% at 50% 10%, var(--stage-1) 0%, var(--stage-2) 56%, var(--stage-3) 100%)}
 .frame--can::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.20) 100%)}
@@ -230,7 +235,7 @@ section{scroll-margin-top:96px}
 .can3d.is-dragging{cursor:grabbing}
 .can3d:focus-visible{outline:2px solid rgba(243,238,226,.55);outline-offset:6px}
 .frame--can .can3d{position:absolute}
-@media (max-width:900px){ .frame--can{aspect-ratio:4/5} }
+@media (max-width:900px){ .frame--can{aspect-ratio:2/3} }
 
 /* ---- editor (built only in edit mode) ---- */
 .hy-fab{position:fixed;right:16px;bottom:16px;z-index:200;display:inline-flex;align-items:center;gap:8px;
@@ -297,13 +302,94 @@ input[type=range].hy-range{width:100%}
   .hy-preview{height:210px;margin-bottom:16px}
 }
 
+/* ---- label detail ---- */
+/* ---- can detail sections: label proofs, nutrition, exclusions ---- */
+.scene--wide .scene__inner{grid-template-columns:minmax(0,1fr)}
+.scene--can{padding-bottom:clamp(56px,8vh,110px)}
+.canwrap{width:100%;max-width:1180px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(24px,4vw,72px);align-items:center}
+.canwrap__text{max-width:44ch}
+.canstage{position:relative;width:100%;max-width:460px;justify-self:center}
+.canhint{margin:14px 0 0;font-size:.63rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55;text-align:center}
+.canwrap .caption{max-width:44ch}
+@media (max-width:900px){
+  .canwrap{grid-template-columns:minmax(0,1fr)}
+  .canstage{max-width:min(420px,86vw);order:1}
+  .canwrap__text{order:2}
+  .canwrap .chips{order:3}
+}
+
+.chips--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){ .chips--4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* printed label proof */
+.plate{position:relative;overflow:hidden;aspect-ratio:4/5;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:clamp(18px,3vw,30px);
+  background:var(--plate-body);color:var(--plate-ink);text-align:center;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.plate--front{gap:clamp(14px,3vw,26px)}
+.plate__mark{font-family:var(--serif);font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1;letter-spacing:.06em}
+.plate__line{font-size:clamp(.5rem,1vw,.62rem);letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.plate__band{width:100%;padding:clamp(14px,2.6vw,24px) 0;background:var(--plate-band);color:var(--plate-bandink);
+  display:flex;flex-direction:column;align-items:center;gap:6px}
+.plate__band .plate__mark{font-size:clamp(1.5rem,3.4vw,2.2rem)}
+.plate__band .plate__line{opacity:.85}
+.plate__vol{font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;opacity:.55}
+.plate--back{align-items:stretch;justify-content:flex-start;text-align:left;gap:clamp(10px,1.6vw,16px);
+  background:var(--plate-band);color:var(--plate-bandink)}
+.plate__head{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;opacity:.72;
+  border-bottom:1px solid currentColor;padding-bottom:8px}
+.plate__h{font-family:var(--serif);font-size:clamp(1.05rem,1.9vw,1.3rem);letter-spacing:.02em}
+.plate__p{font-size:clamp(.68rem,1vw,.82rem);line-height:1.62;opacity:.88}
+.plate__rule{height:1px;background:currentColor;opacity:.22}
+
+/* nutrition */
+.nutri{width:100%;border-collapse:collapse;margin-top:clamp(20px,2.6vw,30px);max-width:44ch}
+.nutri caption{text-align:left;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  opacity:.6;padding-bottom:10px}
+.nutri th,.nutri td{font-weight:400;font-size:.9rem;line-height:1.3;padding:9px 0;
+  border-bottom:1px solid currentColor;border-color:rgba(12,42,33,.16)}
+.scene--green .nutri th,.scene--green .nutri td{border-color:rgba(243,238,226,.2)}
+.nutri th{text-align:left;opacity:.9}
+.nutri td{text-align:right;font-variant-numeric:tabular-nums;opacity:.72}
+.nutri tr:last-child th,.nutri tr:last-child td{border-bottom:0}
+.nutri .sub th{padding-left:14px;font-size:.82rem;opacity:.66}
+.nutri .key th,.nutri .key td{opacity:1}
+
+/* what is deliberately out */
+.outlist{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(12px,2vw,22px);margin-top:clamp(24px,3.4vw,40px)}
+.outlist li{border-top:1px solid rgba(12,42,33,.24);padding-top:14px}
+.outlist b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,1.7vw,1.35rem);
+  line-height:1.15;margin-bottom:8px}
+.outlist span{display:block;font-size:.82rem;line-height:1.5;opacity:.7}
+@media (max-width:820px){ .outlist{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:520px){ .outlist{grid-template-columns:minmax(0,1fr)} }
+
+/* ingredients list */
+.ing{list-style:none;margin-top:clamp(18px,2.4vw,26px);max-width:46ch;counter-reset:ing}
+.ing li{display:flex;gap:14px;padding:10px 0;border-top:1px solid rgba(12,42,33,.16);font-size:.92rem}
+.scene--green .ing li{border-top-color:rgba(243,238,226,.2)}
+.ing li span:first-child{flex:0 0 1.6em;font-family:var(--serif);opacity:.55}
+.ing li span:last-child{opacity:.88}
+
+.plate--back > :last-child{margin-top:auto}
+.plate--back .plate__rule{margin-top:2px}
+
+.plate--back{aspect-ratio:5/6}
+.plate--back .plate__h{font-size:clamp(1.25rem,2.2vw,1.55rem)}
+.plate--back .plate__p{font-size:clamp(.78rem,1.15vw,.95rem);line-height:1.6}
+
 </style>
 </head>
 <body>
 
 <header class="top">
   <a class="pill pill--mark" href="#top" aria-label="Hybrid, back to top">Hybrid</a>
-  <a class="pill" href="#taste">First batch <span class="dot"></span></a>
+  <div class="top__nav">
+    <a class="pill" href="#can">The can</a>
+    <a class="pill" href="#taste">First batch <span class="dot"></span></a>
+  </div>
 </header>
 
 <main id="top">
@@ -314,18 +400,152 @@ input[type=range].hy-range{width:100%}
     </div>
     <div class="intro__inner">
       <p class="eyebrow">Hybrid · Mumbai</p>
-      <h1>A 250 ml can of lightly sparkling botanical energy.</h1>
-      <p class="intro__sub">Zero sugar, 80 mg of caffeine, and nothing in it you would need to look up. Made in small batches in Mumbai.</p>
+      <h1>Botanical energy, built for training days.</h1>
+      <p class="intro__sub">250 ml of lightly sparkling botanical energy: 80 mg of caffeine from green tea, zero sugar, 9 kcal, six ingredients. Made in small batches in Mumbai, for people who read the label before they drink it.</p>
       <div class="intro__foot"><span class="line"></span><span>Scroll</span></div>
     </div>
   </section>
 
-  <section class="scene scene--bone" id="sourced">
+  <section class="scene scene--bone scene--can" id="can">
+    <div class="canwrap">
+      <div class="canstage reveal">
+        <div class="frame frame--can">
+          <canvas class="can3d" aria-label="The Hybrid can in 3D. Drag or swipe sideways to spin it."></canvas>
+        </div>
+        <p class="canhint">Drag to spin · pack concept, drawn not photographed</p>
+      </div>
+      <div class="canwrap__text reveal">
+        <p class="label"><span class="num">01</span><span class="rule"></span><span>The can</span></p>
+        <h2>The whole can, front and back.</h2>
+        <p class="lede">Drawn at full size, so the pack is legible before you buy it: wordmark and band on the front, nutrition panel, ingredients and batch code on the back. Turn it with a drag, and everything printed on it is written out below at reading size.</p>
+        <ul class="chips chips--4">
+          <li><span class="chip__num">250 ml</span><span class="chip__label">per can</span></li>
+          <li><span class="chip__num">80 mg</span><span class="chip__label">caffeine</span></li>
+          <li><span class="chip__num">0 g</span><span class="chip__label">sugar</span></li>
+          <li><span class="chip__num">9 kcal</span><span class="chip__label">energy</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--green" id="front">
     <div class="scene__inner">
       <div class="scene__text reveal">
-        <p class="label"><span class="num">01</span><span class="rule"></span><span>Sourced</span></p>
-        <h2>Everything in the can grew somewhere.</h2>
-        <p class="lede">Green tea from low-grown Assam gardens, mint from Baramati, ginger from Kerala, hibiscus from Gujarat. Each botanical is bought whole, from one supplier per season, and ground the week it goes into a batch.</p>
+        <p class="label"><span class="num">02</span><span class="rule"></span><span>Front label</span></p>
+        <h2>The front carries the name, the line, and the band.</h2>
+        <p class="lede">No health claims, no starburst, no figure small enough to hide. The wordmark is set in a serif and letterspaced, with one line under it saying what the drink is. A gold band crosses the can at 22 per cent of the body height, and the volume sits below the mark.</p>
+        <ul class="chips">
+          <li><span class="chip__num">250 ml</span><span class="chip__label">volume, under the mark</span></li>
+          <li><span class="chip__num">22 %</span><span class="chip__label">band height of the body</span></li>
+          <li><span class="chip__num">0</span><span class="chip__label">health claims</span></li>
+        </ul>
+      </div>
+      <div class="scene__media reveal">
+        <div class="plate plate--front">
+          <div class="plate__band">
+            <span class="plate__mark">HYBRID</span>
+            <span class="plate__line">Sparkling botanical energy</span>
+          </div>
+          <span class="plate__vol">250 ml</span>
+        </div>
+        <p class="caption">Front label artwork, shown flat</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--bone scene--flip" id="back">
+    <div class="scene__inner">
+      <div class="scene__text reveal">
+        <p class="label"><span class="num">03</span><span class="rule"></span><span>Back label</span></p>
+        <h2>The back is where the numbers live.</h2>
+        <p class="lede">Everything worth checking before a session, at the size it appears on the can. Energy, carbohydrate, sugar, caffeine, the full ingredient list in descending order by weight, and the batch the can came from.</p>
+        <table class="nutri">
+          <caption>Per 250 ml can</caption>
+          <tbody>
+            <tr class="key"><th scope="row">Energy</th><td>9 kcal / 38 kJ</td></tr>
+            <tr><th scope="row">Fat</th><td>0 g</td></tr>
+            <tr class="sub"><th scope="row">of which saturates</th><td>0 g</td></tr>
+            <tr><th scope="row">Carbohydrate</th><td>4.4 g</td></tr>
+            <tr class="sub"><th scope="row">of which sugars</th><td>0 g</td></tr>
+            <tr class="sub"><th scope="row">of which erythritol</th><td>4.0 g</td></tr>
+            <tr><th scope="row">Protein</th><td>0 g</td></tr>
+            <tr><th scope="row">Salt</th><td>0.02 g</td></tr>
+            <tr class="key"><th scope="row">Caffeine</th><td>80 mg</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">Contains caffeine. Not for children or pregnant women, and not a substitute for sleep.</p>
+      </div>
+      <div class="scene__media reveal">
+        <div class="plate plate--back">
+          <span class="plate__head">Hybrid · botanical energy</span>
+          <span class="plate__h">Nutrition</span>
+          <span class="plate__p">Per 250 ml can<br>Energy 9 kcal / 38 kJ · Fat 0 g · of which saturates 0 g · Carbohydrate 4.4 g · of which sugars 0 g · of which erythritol 4.0 g · Protein 0 g · Salt 0.02 g · Caffeine 80 mg</span>
+          <span class="plate__rule"></span>
+          <span class="plate__h">Ingredients</span>
+          <span class="plate__p">Carbonated water, green tea infusion, botanical blend (mint, ginger, hibiscus), erythritol, monk fruit extract, citric acid.</span>
+          <span class="plate__rule"></span>
+          <span class="plate__p">Batch 001 · Best before 12.2027 · 250 ml<br>Contains caffeine. Not suitable for children or pregnant women.</span>
+        </div>
+        <p class="caption">Back label artwork, shown flat</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--green" id="ingredients">
+    <div class="scene__inner">
+      <div class="scene__text reveal">
+        <p class="label"><span class="num">04</span><span class="rule"></span><span>Ingredients</span></p>
+        <h2>Six ingredients, in the order they weigh.</h2>
+        <p class="lede">This is the whole recipe. Nothing sits behind a blend name, and nothing is added to make up for something that was left out.</p>
+        <ol class="ing">
+          <li><span>01</span><span>Carbonated water</span></li>
+          <li><span>02</span><span>Green tea infusion, 4 g leaf per litre, 80 mg caffeine per can</span></li>
+          <li><span>03</span><span>Botanical blend: mint, ginger, hibiscus, 2.4 g per can</span></li>
+          <li><span>04</span><span>Erythritol, 4 g per can</span></li>
+          <li><span>05</span><span>Monk fruit extract</span></li>
+          <li><span>06</span><span>Citric acid, 0.4 g per can, holding pH at 3.4</span></li>
+        </ol>
+      </div>
+      <div class="scene__media reveal">
+        <div class="plate plate--back">
+          <span class="plate__head">Hybrid · botanical energy</span>
+          <span class="plate__h">Ingredients</span>
+          <span class="plate__p">Carbonated water, green tea infusion (4 g/L), botanical blend (mint, ginger, hibiscus), erythritol (4 g), monk fruit extract, citric acid (0.4 g).</span>
+          <span class="plate__rule"></span>
+          <span class="plate__h">Per can</span>
+          <span class="plate__p">250 ml · 80 mg caffeine · 2.4 g botanicals · 4 g erythritol · 0 g sugar · 9 kcal</span>
+          <span class="plate__rule"></span>
+          <span class="plate__p">Batch 001 · Best before 12.2027</span>
+        </div>
+        <p class="caption">Ingredient block, shown flat</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--bone scene--flip scene--wide" id="out">
+    <div class="scene__inner">
+      <div class="scene__text reveal">
+        <p class="label"><span class="num">05</span><span class="rule"></span><span>Deliberately out</span></p>
+        <h2>What is not in the can.</h2>
+        <p class="lede">Six ingredients in, and a list that stays out. None of this is a health claim. It is simply what we left off the recipe, and why the label reads the way it does.</p>
+        <ul class="outlist">
+          <li><b>Added sugar</b><span>None. Sweetness comes from monk fruit and erythritol, so the sugar line reads 0 g.</span></li>
+          <li><b>Artificial sweeteners</b><span>No aspartame, sucralose or acesulfame K. Erythritol and monk fruit only.</span></li>
+          <li><b>Preservatives</b><span>None. pH 3.4 holds the drink stable without them.</span></li>
+          <li><b>Colours</b><span>None. The colour in the can is the botanicals.</span></li>
+          <li><b>Taurine</b><span>None. The 80 mg of caffeine comes from green tea, weighed into each batch.</span></li>
+          <li><b>Proprietary blends</b><span>None. Every ingredient is named, and the ones that matter are quantified.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--green" id="sourced">
+    <div class="scene__inner">
+      <div class="scene__text reveal">
+        <p class="label"><span class="num">06</span><span class="rule"></span><span>Sourced</span></p>
+        <h2>Every ingredient has a region and a season.</h2>
+        <p class="lede">Green tea from low-grown Assam gardens, mint from Baramati, ginger from Kerala, hibiscus from Gujarat. One supplier per season, ground the week it goes into a batch. The caffeine figure on the can is measured from the leaf that went in, not estimated from a blend.</p>
         <ul class="chips">
           <li><span class="chip__num">80 mg</span><span class="chip__label">caffeine per can</span></li>
           <li><span class="chip__num">2.4 g</span><span class="chip__label">botanicals per can</span></li>
@@ -338,12 +558,12 @@ input[type=range].hy-range{width:100%}
     </div>
   </section>
 
-  <section class="scene scene--green scene--flip" id="steeped">
+  <section class="scene scene--bone scene--flip" id="steeped">
     <div class="scene__inner">
       <div class="scene__text reveal">
-        <p class="label"><span class="num">02</span><span class="rule"></span><span>Steeped</span></p>
-        <h2>Steeped at 78°C, never boiled.</h2>
-        <p class="lede">Green tea steeps four minutes at 78°C, then chills fast. Mint, ginger and hibiscus go into a cold steep overnight at 4°C, where the oils stay intact.</p>
+        <p class="label"><span class="num">07</span><span class="rule"></span><span>Steeped</span></p>
+        <h2>Steeped at 78 °C, never boiled.</h2>
+        <p class="lede">Boiling water pulls the tannins that turn a can bitter by the time it is chilled, and bitterness is what pushes a drink towards sugar. Four minutes at 78 °C for the tea, twelve hours at 4 °C for the botanicals.</p>
         <ul class="chips">
           <li><span class="chip__num">78 °C</span><span class="chip__label">water temperature</span></li>
           <li><span class="chip__num">4 min</span><span class="chip__label">tea steep</span></li>
@@ -354,7 +574,7 @@ input[type=range].hy-range{width:100%}
             <span class="more__t">More about this step</span><span class="more__icon" aria-hidden="true"></span>
           </button>
           <div class="more__panel" id="more-steeped">
-            <p>The green tea goes in at 78°C, not boiling, for four minutes: hotter water pulls the tannins that turn a can bitter by the time it is chilled. The botanicals sit in food-grade stainless steel at 4°C for twelve hours, slow enough to keep the mint and ginger oils whole. The infusion is filtered twice through 25-micron mesh before it meets carbonation.</p>
+            <p>The green tea goes in at 78 °C, not boiling, for four minutes: hotter water pulls the tannins that turn a can bitter by the time it is chilled. The botanicals sit in food-grade stainless steel at 4 °C for twelve hours, slow enough to keep the mint and ginger oils whole. The infusion is filtered twice through 25-micron mesh before it meets carbonation.</p>
           </div>
         </div>
       </div>
@@ -364,12 +584,12 @@ input[type=range].hy-range{width:100%}
     </div>
   </section>
 
-  <section class="scene scene--bone" id="blended">
+  <section class="scene scene--green" id="blended">
     <div class="scene__inner">
       <div class="scene__text reveal">
-        <p class="label"><span class="num">03</span><span class="rule"></span><span>Blended</span></p>
-        <h2>Sweet without sugar, and no diet-drink aftertaste.</h2>
-        <p class="lede">Monk fruit and four grams of erythritol carry the sweetness. A measured 0.4 g of citric acid holds the pH at 3.4, so nothing in the can needs a preservative.</p>
+        <p class="label"><span class="num">08</span><span class="rule"></span><span>Blended</span></p>
+        <h2>Sweet without sugar, and light enough to train on.</h2>
+        <p class="lede">Monk fruit and four grams of erythritol carry the sweetness. Citric acid holds the pH at 3.4, so nothing in the can needs a preservative. Carbonation sits at 2.4 volumes, under a soft drink's 3.5, so it does not sit heavy before a session.</p>
         <ul class="chips">
           <li><span class="chip__num">0 g</span><span class="chip__label">sugar</span></li>
           <li><span class="chip__num">9 kcal</span><span class="chip__label">per can</span></li>
@@ -391,41 +611,12 @@ input[type=range].hy-range{width:100%}
     </div>
   </section>
 
-  <section class="scene scene--green scene--flip" id="recipe">
+  <section class="scene scene--bone scene--flip" id="batch">
     <div class="scene__inner">
       <div class="scene__text reveal">
-        <p class="label"><span class="num">04</span><span class="rule"></span><span>The recipe</span></p>
-        <h2>Six ingredients in. Four things deliberately out.</h2>
-        <p class="lede">Water, green tea, botanicals, monk fruit, erythritol, citric acid. No preservatives, no colours, no taurine, no added sugar.</p>
-        <ul class="chips">
-          <li><span class="chip__num">6</span><span class="chip__label">ingredients</span></li>
-          <li><span class="chip__num">250 ml</span><span class="chip__label">per can</span></li>
-          <li><span class="chip__num">80 mg</span><span class="chip__label">caffeine, weighed per batch</span></li>
-        </ul>
-        <div class="more">
-          <button class="more__btn" type="button" aria-expanded="false" aria-controls="more-recipe">
-            <span class="more__t">More about this step</span><span class="more__icon" aria-hidden="true"></span>
-          </button>
-          <div class="more__panel" id="more-recipe">
-            <p>Every can lists six ingredients in descending order by weight, and nothing hides under a functional name. We leave out preservatives, colours, taurine and added sugar, because the pH and the cold chain do that work instead. Caffeine is declared at 80 mg per can and weighed into each batch rather than estimated from the tea.</p>
-          </div>
-        </div>
-      </div>
-      <div class="scene__media reveal">
-        <div class="frame frame--can">
-          <canvas class="can3d" aria-label="The Hybrid can in 3D. Drag or swipe sideways to spin it."></canvas>
-        </div>
-        <p class="caption">Pack concept, drawn not photographed. Artwork and photography to follow.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="scene scene--bone" id="batch">
-    <div class="scene__inner">
-      <div class="scene__text reveal">
-        <p class="label"><span class="num">05</span><span class="rule"></span><span>The batch</span></p>
+        <p class="label"><span class="num">09</span><span class="rule"></span><span>The batch</span></p>
         <h2>2,400 cans a run, filled by a partner in Mumbai.</h2>
-        <p class="lede">Hybrid does not own a filling line. Each run is filled and sealed at a co-packer in Mumbai that we audit every batch, then held until the checks pass.</p>
+        <p class="lede">Hybrid does not own a filling line. Each run is filled and sealed at a co-packer in Mumbai that we audit every batch, then held until the checks pass. Every can carries the run it came from: Batch 001, best before 12.2027.</p>
         <ul class="chips">
           <li><span class="chip__num">2,400</span><span class="chip__label">cans per run</span></li>
           <li><span class="chip__num">5</span><span class="chip__label">checks per batch</span></li>
@@ -450,9 +641,9 @@ input[type=range].hy-range{width:100%}
   <section class="scene scene--green scene--flavours" id="flavours">
     <div class="scene__inner">
       <div class="scene__text reveal">
-        <p class="label"><span class="num">06</span><span class="rule"></span><span>The flavours</span></p>
+        <p class="label"><span class="num">10</span><span class="rule"></span><span>The flavours</span></p>
         <h2>Three flavours, one base.</h2>
-        <p class="lede">Same green tea base, same 80 mg of caffeine. The first batch goes out in these three and no others.</p>
+        <p class="lede">Same green tea base, same 80 mg of caffeine, same zero sugar. The first batch goes out in these three and no others.</p>
       </div>
       <div class="flavours">
         <article class="flavour reveal">
@@ -637,14 +828,14 @@ input[type=range].hy-range{width:100%}
 }
 </script>
 <script>
-/* Hybrid can — settings loader and 3D renderer. Runs on every visit. */
+/* Hybrid can — settings loader and photographic 3D renderer. Runs on every visit. */
 (function(){
   'use strict';
 
   var TAU = Math.PI * 2;
   var DEFAULTS = { can: { body: '#2C110C', band: '#D7BC7F', bandHeight: 22, finish: 'matte' } };
 
-  /* ---------- colour helpers ---------- */
+  /* ---------- colour ---------- */
   function isObj(v){ return v && typeof v === 'object' && !Array.isArray(v); }
   function merge(a, b){
     var o = {}, k;
@@ -677,83 +868,224 @@ input[type=range].hy-range{width:100%}
     var c = rgb(h);
     return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255;
   }
-  function ink(h){ return h; }
+  function rgba(h, a){
+    var c = rgb(h);
+    return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+  }
 
-  /* ---------- finish model ---------- */
+  /* ---------- materials ---------- */
   var FINISH = {
-    matte: { amb: .62, diff: .34, spec: .05, pow: 7,  wide: .10, rim: .10, edge: .40 },
-    satin: { amb: .60, diff: .42, spec: .16, pow: 20, wide: .16, rim: .16, edge: .38 },
-    gloss: { amb: .58, diff: .50, spec: .30, pow: 46, wide: .20, rim: .22, edge: .36 }
+    matte: { amb:.40, diff:.56, spec:.18, shiny:26, env:.36, edge:.30, bandSpec:.30 },
+    satin: { amb:.38, diff:.62, spec:.34, shiny:52, env:.58, edge:.28, bandSpec:.34 },
+    gloss: { amb:.36, diff:.70, spec:.60, shiny:120, env:.88, edge:.26, bandSpec:.40 }
   };
 
-  /* ---------- unwrapped label texture ---------- */
-  var TW = 1600, TH = 600;
+  var KEY  = { az:-0.62, el:0.72, i:1.00 };
+  var FILL = { az: 1.04, el:0.14, i:0.34 };
+  var BACK = { az: 2.60, el:0.30, i:0.60 };
+
+  function halfv(az, el){
+    var lx = Math.cos(el)*Math.sin(az), ly = Math.sin(el), lz = Math.cos(el)*Math.cos(az);
+    var hx = lx, hy = ly, hz = lz + 1;
+    var m = Math.sqrt(hx*hx + hy*hy + hz*hz) || 1;
+    return [hx/m, hy/m, hz/m];
+  }
+  var HK = halfv(KEY.az, KEY.el), HF = halfv(FILL.az, FILL.el), HB = halfv(BACK.az, BACK.el);
+
+  function angDiff(a, b){
+    var d = (a - b) % TAU;
+    if (d > Math.PI) d -= TAU;
+    if (d < -Math.PI) d += TAU;
+    return d;
+  }
+  function band(t, c, w, a){
+    var d = Math.abs(angDiff(t, c)) / w;
+    if (d >= 1) return 0;
+    var s = 1 - d;
+    return a * s * s * (3 - 2 * s);
+  }
+  /* the studio around the can, as azimuthal soft boxes (radians) */
+  function env(t){
+    return 0.10
+      + band(t, -1.02, 0.44, 0.95)   /* key soft box */
+      + band(t, -0.02, 0.16, 0.16)   /* small bounce in the middle */
+      + band(t,  1.16, 0.30, 0.42)   /* fill panel */
+      + band(t,  2.92, 0.18, 0.85);  /* back rim, a thin bright edge */
+  }
+
+  /* ---------- unwrapped can surface ---------- */
+  var TW = 1536, TH = 1066;
+
+  function texFont(g, size, fam, weight){
+    g.font = (weight || 400) + ' ' + size.toFixed(1) + 'px ' + fam;
+    if ('letterSpacing' in g) g.letterSpacing = '0px';
+  }
+  function spaced(g, text, cx, cy, size, track, fam, weight, fill){
+    g.save();
+    texFont(g, size, fam, weight);
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+    if (fill) g.fillStyle = fill;
+    var chars = String(text).split(''), widths = [], total = 0, i;
+    for (i = 0; i < chars.length; i++) { widths.push(g.measureText(chars[i]).width); total += widths[i]; }
+    total += track * (chars.length - 1);
+    var x = cx - total / 2;
+    for (i = 0; i < chars.length; i++) { g.fillText(chars[i], x, cy); x += widths[i] + track; }
+    g.restore();
+    return total;
+  }
+
+
+  var SERIF = '"Instrument Serif","Times New Roman",Georgia,serif';
+  var SANS = '"Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif';
 
   function labelTexture(s){
     var cv = document.createElement('canvas');
     cv.width = TW; cv.height = TH;
     var g = cv.getContext('2d');
     var body = norm(s.can.body) || DEFAULTS.can.body;
-    var band = norm(s.can.band) || DEFAULTS.can.band;
+    var bandc = norm(s.can.band) || DEFAULTS.can.band;
+    var light = lum(bandc) > .55;
+    var ink = light ? mix(body, '#000', .22) : mix(bandc, '#fff', .90);
+    var bodyInk = light ? mix(bandc, '#000', .10) : mix(bandc, '#fff', .72);
 
+    /* painted body */
     var bg = g.createLinearGradient(0, 0, 0, TH);
-    bg.addColorStop(0, mix(body, '#fff', .12));
-    bg.addColorStop(.10, mix(body, '#fff', .05));
-    bg.addColorStop(.55, body);
-    bg.addColorStop(.94, mix(body, '#000', .16));
-    bg.addColorStop(1, mix(body, '#000', .30));
+    bg.addColorStop(0,   mix(body, '#fff', .16));
+    bg.addColorStop(.06, mix(body, '#fff', .07));
+    bg.addColorStop(.42, body);
+    bg.addColorStop(.86, mix(body, '#000', .10));
+    bg.addColorStop(1,   mix(body, '#000', .26));
     g.fillStyle = bg;
     g.fillRect(0, 0, TW, TH);
 
+
+    /* band */
     var pct = Number(s.can.bandHeight);
     if (!isFinite(pct)) pct = DEFAULTS.can.bandHeight;
     pct = Math.max(0, Math.min(60, pct));
-    var h = pct / 100 * TH;
-    var top = (TH - h) / 2;
+    var bh = pct / 100 * TH;
+    var btop = (TH - bh) / 2;
+    var bbot = btop + bh;
 
-    if (h > 1.5) {
-      var lg = g.createLinearGradient(0, top, 0, top + h);
-      lg.addColorStop(0, mix(band, '#000', .16));
-      lg.addColorStop(.08, mix(band, '#000', .02));
-      lg.addColorStop(.45, mix(band, '#fff', .04));
-      lg.addColorStop(.85, band);
-      lg.addColorStop(1, mix(band, '#000', .18));
+    if (bh > 2) {
+      var lg = g.createLinearGradient(0, btop, 0, bbot);
+      lg.addColorStop(0, mix(bandc, '#000', .10));
+      lg.addColorStop(.18, bandc);
+      lg.addColorStop(.62, mix(bandc, '#fff', .05));
+      lg.addColorStop(1, mix(bandc, '#000', .12));
       g.fillStyle = lg;
-      g.fillRect(0, top, TW, h);
+      g.fillRect(0, btop, TW, bh);
 
-      g.fillStyle = mix(band, '#000', .40);
-      g.fillRect(0, top, TW, Math.max(1, h * .012));
-      g.fillRect(0, top + h - Math.max(1, h * .012), TW, Math.max(1, h * .012));
+      /* paper grain */
+      g.save();
+      g.beginPath(); g.rect(0, btop, TW, bh); g.clip();
+      for (var n = 0; n < 5200; n++) {
+        var nx = Math.random() * TW, ny = btop + Math.random() * bh;
+        g.fillStyle = Math.random() > .5 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.05)';
+        g.fillRect(nx, ny, 1.4, 1.4);
+      }
+      g.restore();
 
-      var fs = Math.min(h * .60, 158);
-      if (h > 40) {
-        var fill = lum(band) > .52 ? mix(body, '#000', .18) : mix(band, '#fff', .88);
-        drawWord(g, 'HYBRID', 0, top + h / 2, fs, fill);
-        drawWord(g, 'HYBRID', TW, top + h / 2, fs, fill);
-        drawWord(g, 'HYBRID', TW * .5, top + h / 2, fs, fill);
+      /* printed edge: hairline top and bottom, like a laid label */
+      g.fillStyle = 'rgba(0,0,0,.20)';
+      g.fillRect(0, btop, TW, Math.max(1, bh * .006));
+      g.fillRect(0, bbot - Math.max(1, bh * .006), TW, Math.max(1, bh * .006));
+      g.fillStyle = 'rgba(255,255,255,.16)';
+      g.fillRect(0, btop + Math.max(1, bh * .006), TW, Math.max(1, bh * .003));
+
+      /* front: wordmark */
+      var fs = Math.min(bh * .30, 84);
+      if (bh > 34) {
+        var cy = btop + bh * .44;
+        drawFront(g, 0, cy, fs, ink, mix(body, '#000', .10));
+        drawFront(g, TW, cy, fs, ink, mix(body, '#000', .10));
       }
     }
+
+    /* back: the panel that faces you when the can is turned round */
+    drawBack(g, TW * .5, body, bandc, ink, bodyInk, btop, bbot);
+
     return cv;
   }
 
-  function drawWord(g, word, cx, cy, fs, fill){
-    g.save();
-    g.font = '400 ' + fs.toFixed(1) + 'px "Instrument Serif", "Times New Roman", Georgia, serif';
-    g.textBaseline = 'middle';
-    g.textAlign = 'left';
-    g.fillStyle = fill;
-    var gap = fs * .17, i, w, total = 0, widths = [];
-    for (i = 0; i < word.length; i++) { w = g.measureText(word[i]).width; widths.push(w); total += w; }
-    total += gap * (word.length - 1);
-    var x = cx - total / 2;
-    for (i = 0; i < word.length; i++) {
-      g.fillText(word[i], x, cy);
-      x += widths[i] + gap;
+  function drawFront(g, cx, cy, fs, ink, soft){
+    spaced(g, 'HYBRID', cx, cy, fs, fs * .16, SERIF, 400, ink);
+    if (fs > 44) {
+      spaced(g, 'SPARKLING BOTANICAL ENERGY', cx, cy + fs * .80,
+             Math.max(12, fs * .148), fs * .145, SANS, 600, soft);
     }
+  }
+
+  function drawBack(g, cx, body, bandc, ink, soft, btop, bbot){
+    var x = cx;
+    var w = TW * .30;
+    var top = bbot + 74;
+    var rows = [
+      ['Energy', '9 kcal'],
+      ['Fat', '0 g'],
+      ['Carbohydrate', '4.0 g'],
+      [' of which sugars', '0 g'],
+      [' of which polyols', '4.0 g'],
+      ['Protein', '0 g'],
+      ['Salt', '0.03 g'],
+      ['Caffeine', '80 mg']
+    ];
+    g.save();
+    g.textAlign = 'left';
+    g.textBaseline = 'middle';
+
+    g.fillStyle = soft;
+    spaced(g, 'PER 250 ML', x, top, 26, 6, SANS, 600, soft);
+    g.fillStyle = 'rgba(255,255,255,.30)';
+    g.fillRect(x - w/2, top + 26, w, 2);
+
+    var y = top + 60, i, row;
+    for (i = 0; i < rows.length; i++) {
+      row = rows[i];
+      texFont(g, 24, SANS, 400);
+      g.fillStyle = soft;
+      g.fillText(row[0], x - w/2, y);
+      g.textAlign = 'right';
+      g.fillText(row[1], x + w/2, y);
+      g.textAlign = 'left';
+      y += 30;
+    }
+
+    g.fillStyle = 'rgba(255,255,255,.30)';
+    g.fillRect(x - w/2, y + 6, w, 2);
+    y += 40;
+
+    g.fillStyle = soft;
+    texFont(g, 19, SANS, 500);
+    g.fillText('INGREDIENTS', x - w/2, y);
+    y += 30;
+    texFont(g, 19, SANS, 400);
+    g.fillStyle = 'rgba(255,255,255,.62)';
+    wrapText(g, 'Water, green tea, mint, ginger, hibiscus, monk fruit, erythritol, citric acid.', x - w/2, y, w, 26, 4);
+    y += 26 * 3 + 14;
+
+    g.fillStyle = soft;
+    texFont(g, 18, SANS, 500);
+    g.fillText('BATCH 001  ·  MUMBAI  ·  BEST BEFORE 12.2027', x - w/2, y);
     g.restore();
   }
 
-  /* ---------- 3D instance ---------- */
+  function wrapText(g, text, x, y, maxW, lh, maxLines){
+    var words = String(text).split(' '), line = '', lines = 0, i;
+    for (i = 0; i < words.length; i++) {
+      var test = line ? line + ' ' + words[i] : words[i];
+      if (g.measureText(test).width > maxW && line) {
+        g.fillText(line, x, y + lines * lh);
+        lines++;
+        if (maxLines && lines >= maxLines) return;
+        line = words[i];
+      } else line = test;
+    }
+    if (line) g.fillText(line, x, y + lines * lh);
+  }
+
+  /* ---------- instance ---------- */
   var instances = [];
 
   function Instance(host){
@@ -784,7 +1116,7 @@ input[type=range].hy-range{width:100%}
   Instance.prototype.setState = function(s){
     var key = [s.can.body, s.can.band, s.can.bandHeight, s.can.finish].join('|');
     this.state = s;
-    if (key !== this.texKey) { this.texKey = key; this.tex = null; }
+    if (key !== this.texKey) { this.texKey = key; this.tex = null; this.cacheKey = ''; }
     if (!this.raf) this.render();
   };
 
@@ -833,7 +1165,6 @@ input[type=range].hy-range{width:100%}
       }
     });
 
-    // only animate while the frame is on screen
     if (window.IntersectionObserver) {
       var io = new IntersectionObserver(function(entries){
         for (var i = 0; i < entries.length; i++) {
@@ -843,7 +1174,7 @@ input[type=range].hy-range{width:100%}
       }, { rootMargin: '120px' });
       io.observe(this.host);
     }
-    window.addEventListener('resize', function(){ self.render(); });
+    window.addEventListener('resize', function(){ self.cacheKey = ''; self.render(); });
   };
 
   Instance.prototype.start = function(){
@@ -870,196 +1201,497 @@ input[type=range].hy-range{width:100%}
     this.raf = 0;
   };
 
+  /* ---------- stage + lid are cached: they do not turn with the can ---------- */
+  function makeLayer(w, h, dpr){
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * dpr));
+    c.height = Math.max(1, Math.round(h * dpr));
+    var x = c.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { cv: c, ctx: x };
+  }
+
+  function drawStage(g, w, h, cx, botY, R, ry, dpr){
+    /* the studio light sits behind the can: brighter right behind it,
+       falling away toward the edges of the frame */
+    var halo = g.createRadialGradient(cx, botY - (botY - h * 0.08) * .55, R * .2, cx, botY - (botY - h * 0.08) * .55, R * 3.4);
+    halo.addColorStop(0, 'rgba(255,246,232,.17)');
+    halo.addColorStop(.45, 'rgba(255,246,232,.075)');
+    halo.addColorStop(1, 'rgba(255,246,232,0)');
+    g.fillStyle = halo;
+    g.fillRect(0, 0, w, h);
+
+    /* vignette: the light falls off at the corners of the frame */
+    var vig = g.createRadialGradient(cx, h * .46, Math.min(w, h) * .18, cx, h * .46, Math.max(w, h) * .78);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(.62, 'rgba(0,0,0,.16)');
+    vig.addColorStop(1, 'rgba(0,0,0,.44)');
+    g.fillStyle = vig;
+    g.fillRect(0, 0, w, h);
+
+    /* soft floor pool */
+    var pool = g.createRadialGradient(cx, botY - ry * .1, R * .15, cx, botY - ry * .1, R * 2.7);
+    pool.addColorStop(0, 'rgba(0,0,0,.62)');
+    pool.addColorStop(.42, 'rgba(0,0,0,.26)');
+    pool.addColorStop(.78, 'rgba(0,0,0,.07)');
+    pool.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = pool;
+    g.beginPath();
+    g.ellipse(cx, botY - ry * .1, R * 2.7, ry * 2.5, 0, 0, TAU);
+    g.fill();
+
+    /* tight contact shadow right under the base */
+    var core = g.createRadialGradient(cx, botY + ry * .05, R * .04, cx, botY + ry * .05, R * 1.18);
+    core.addColorStop(0, 'rgba(0,0,0,.72)');
+    core.addColorStop(.55, 'rgba(0,0,0,.30)');
+    core.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = core;
+    g.beginPath();
+    g.ellipse(cx, botY + ry * .05, R * 1.18, ry * 1.05, 0, 0, TAU);
+    g.fill();
+  }
+
+  function prng(seed){
+    var s = seed >>> 0;
+    return function(){ s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+  }
+
+  function ell(g, x, y, rx, ry){
+    g.beginPath();
+    g.ellipse(x, y, rx, ry, 0, 0, TAU);
+  }
+
+  function drawLid(g, w, h, cx, rimY, lidR, lidRy, f, bandc){
+    var rnd = prng(20260101);
+    var cy = rimY;
+
+    /* rolled rim */
+    var rim = g.createLinearGradient(cx, cy - lidRy, cx, cy + lidRy);
+    rim.addColorStop(0, '#EFEDE4');
+    rim.addColorStop(.28, '#D6D3C9');
+    rim.addColorStop(.58, '#A8A69C');
+    rim.addColorStop(.84, '#82807A');
+    rim.addColorStop(1, '#6B6961');
+    g.fillStyle = rim;
+    ell(g, cx, cy, lidR, lidRy); g.fill();
+
+    /* the rim has thickness: a darker wall just inside the outer edge */
+    var wall = g.createLinearGradient(cx, cy - lidRy * .92, cx, cy + lidRy * .95);
+    wall.addColorStop(0, '#8E8C83');
+    wall.addColorStop(.30, '#C4C1B7');
+    wall.addColorStop(.70, '#9A988E');
+    wall.addColorStop(1, '#DAD7CD');
+    g.fillStyle = wall;
+    ell(g, cx, cy + lidRy * .06, lidR * .952, lidRy * .90); g.fill();
+
+    /* countersink well */
+    var well = g.createLinearGradient(cx, cy - lidRy * .55, cx, cy + lidRy * .8);
+    well.addColorStop(0, '#6F6D66');
+    well.addColorStop(.34, '#9E9C92');
+    well.addColorStop(.72, '#C8C5BB');
+    well.addColorStop(1, '#E8E5DB');
+    g.fillStyle = well;
+    ell(g, cx, cy + lidRy * .12, lidR * .905, lidRy * .845); g.fill();
+
+    /* centre panel */
+    g.save();
+    ell(g, cx, cy + lidRy * .14, lidR * .855, lidRy * .79);
+    g.clip();
+
+    var face = g.createLinearGradient(cx - lidR, cy - lidRy, cx + lidR, cy + lidRy);
+    face.addColorStop(0, '#B4B1A7');
+    face.addColorStop(.22, '#E4E1D7');
+    face.addColorStop(.46, '#CFCCC2');
+    face.addColorStop(.72, '#A5A299');
+    face.addColorStop(1, '#8B8980');
+    g.fillStyle = face;
+    g.fillRect(cx - lidR, cy - lidRy, lidR * 2, lidRy * 2);
+
+    /* brushed aluminium */
+    for (var i = 0; i < 260; i++) {
+      var a = rnd() * TAU;
+      var r0 = lidR * (.04 + rnd() * .96), r1 = r0 + lidR * (.04 + rnd() * .26);
+      g.strokeStyle = rnd() > .5 ? 'rgba(255,255,255,.055)' : 'rgba(0,0,0,.05)';
+      g.lineWidth = .5 + rnd() * .8;
+      g.beginPath();
+      g.moveTo(cx + Math.cos(a) * r0, cy + lidRy * .14 + Math.sin(a) * r0 * .925);
+      g.lineTo(cx + Math.cos(a) * r1, cy + lidRy * .14 + Math.sin(a) * r1 * .925);
+      g.stroke();
+    }
+
+    /* studio reflection sweeping across the metal */
+    var sweep = g.createLinearGradient(cx - lidR * .9, cy - lidRy, cx + lidR * .5, cy + lidRy);
+    sweep.addColorStop(0, 'rgba(255,255,255,0)');
+    sweep.addColorStop(.30, 'rgba(255,255,255,.52)');
+    sweep.addColorStop(.42, 'rgba(255,255,255,.16)');
+    sweep.addColorStop(.62, 'rgba(255,255,255,.05)');
+    sweep.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = sweep;
+    g.fillRect(cx - lidR, cy - lidRy, lidR * 2, lidRy * 2);
+
+    /* a hint of the can colour bouncing off the label */
+    var bounce = g.createLinearGradient(cx, cy + lidRy * .1, cx, cy + lidRy);
+    bounce.addColorStop(0, 'rgba(0,0,0,0)');
+    bounce.addColorStop(1, rgba(bandc, .10));
+    g.fillStyle = bounce;
+    g.fillRect(cx - lidR, cy - lidRy, lidR * 2, lidRy * 2);
+    g.restore();
+
+    /* panel edge */
+    g.strokeStyle = 'rgba(60,58,52,.30)';
+    g.lineWidth = 1;
+    ell(g, cx, cy + lidRy * .14, lidR * .855, lidRy * .79); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.45)';
+    g.lineWidth = .8;
+    ell(g, cx, cy + lidRy * .14 - .8, lidR * .855, lidRy * .79); g.stroke();
+
+    /* opening score */
+    g.save();
+    var sx = cx - lidR * .02, sy = cy + lidRy * .18;
+    g.strokeStyle = 'rgba(40,38,34,.42)';
+    g.lineWidth = Math.max(1, lidR * .010);
+    ell(g, sx, sy, lidR * .665, lidRy * .60); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.30)';
+    g.lineWidth = Math.max(.8, lidR * .006);
+    ell(g, sx, sy - lidR * .008, lidR * .665, lidRy * .60); g.stroke();
+    g.restore();
+
+    /* pull tab */
+    g.save();
+    g.translate(cx + lidR * .06, cy + lidRy * .20);
+    g.scale(1, lidRy / lidR);
+    var tabW = lidR * 1.02, tabH = lidR * .50, rr = tabH * .5;
+
+    g.save();
+    g.translate(lidR * .015, lidR * .045);
+    g.fillStyle = 'rgba(0,0,0,.26)';
+    roundRect(g, -tabW * .5, -tabH * .5, tabW, tabH, rr); g.fill();
+    g.restore();
+
+    var tg = g.createLinearGradient(0, -tabH * .5, 0, tabH * .5);
+    tg.addColorStop(0, '#FCFAF3');
+    tg.addColorStop(.26, '#EDEAE0');
+    tg.addColorStop(.55, '#D3D0C6');
+    tg.addColorStop(.82, '#B4B1A8');
+    tg.addColorStop(1, '#94918A');
+    g.fillStyle = tg;
+    roundRect(g, -tabW * .5, -tabH * .5, tabW, tabH, rr); g.fill();
+    g.strokeStyle = 'rgba(70,68,62,.55)';
+    g.lineWidth = 1.1;
+    g.stroke();
+
+    /* the raised finger lip along the top of the tab */
+    g.save();
+    roundRect(g, -tabW * .44, -tabH * .34, tabW * .88, tabH * .34, rr * .8);
+    g.clip();
+    var lip = g.createLinearGradient(0, -tabH * .34, 0, 0);
+    lip.addColorStop(0, 'rgba(255,255,255,.85)');
+    lip.addColorStop(1, 'rgba(255,255,255,.05)');
+    g.fillStyle = lip;
+    g.fillRect(-tabW * .5, -tabH * .5, tabW, tabH);
+    g.restore();
+
+    /* finger hole at the back of the tab */
+    g.beginPath();
+    g.ellipse(-tabW * .27, 0, tabH * .34, tabH * .34, 0, 0, TAU);
+    g.fillStyle = 'rgba(96,94,87,.85)';
+    g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.42)';
+    g.lineWidth = .9;
+    g.stroke();
+
+    /* rivet at the front */
+    var rv = g.createRadialGradient(tabW * .28 - tabH * .06, -tabH * .08, tabH * .01, tabW * .28, 0, tabH * .19);
+    rv.addColorStop(0, '#FFFEF9');
+    rv.addColorStop(.55, '#E2DFD5');
+    rv.addColorStop(1, '#A8A59C');
+    g.beginPath();
+    g.ellipse(tabW * .28, 0, tabH * .17, tabH * .17, 0, 0, TAU);
+    g.fillStyle = rv;
+    g.fill();
+    g.strokeStyle = 'rgba(70,68,62,.45)';
+    g.lineWidth = .8;
+    g.stroke();
+    g.restore();
+
+    /* rim highlights */
+    g.lineCap = 'round';
+    g.strokeStyle = 'rgba(255,255,255,.90)';
+    g.lineWidth = Math.max(1, lidR * .020);
+    g.beginPath();
+    g.ellipse(cx, cy, lidR * .995, lidRy * .99, 0, 1.02 * Math.PI, 1.66 * Math.PI);
+    g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,.40)';
+    g.lineWidth = Math.max(.8, lidR * .012);
+    g.beginPath();
+    g.ellipse(cx, cy, lidR * .995, lidRy * .99, 0, 1.74 * Math.PI, 1.94 * Math.PI);
+    g.stroke();
+    g.lineCap = 'butt';
+  }
+
+  function roundRect(g, x, y, w, h, r){
+    g.beginPath();
+    if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+    g.moveTo(x + r, y);
+    g.arcTo(x + w, y, x + w, y + h, r);
+    g.arcTo(x + w, y + h, x, y + h, r);
+    g.arcTo(x, y + h, x, y, r);
+    g.arcTo(x, y, x + w, y, r);
+    g.closePath();
+  }
+
   Instance.prototype.render = function(){
     var cv = this.canvas, ctx = this.ctx, host = this.host;
     var w = cv.clientWidth || host.clientWidth;
     var h = cv.clientHeight || host.clientHeight;
     if (!w || !h) return;
     var s = this.state || merge(DEFAULTS, {});
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.75);
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
       cv.width = Math.round(w * dpr);
       cv.height = Math.round(h * dpr);
+      this.cacheKey = '';
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
     var f = FINISH[s.can.finish] || FINISH.satin;
-    var top = h * 0.095;
-    var bot = h * 0.905;
-    var H = bot - top;
-    var R = Math.min(w * 0.232, H / 4.85);
+    var body = norm(s.can.body) || DEFAULTS.can.body;
+    var bandc = norm(s.can.band) || DEFAULTS.can.band;
+
+    /* geometry */
     var cx = w / 2;
-    var ry = R * 0.17;
+    var k = 0.235;
+    var canH = h * 0.900;
+    var rimY = h * 0.062;
+    var botY = rimY + canH;
+    var R = Math.min(w * 0.305, canH * 0.205);
+    var ry = R * k;
+    var lidR = R * 0.884;
+    var lidRy = lidR * k;
+    var neckH = R * 0.36;
+    var bodyTop = rimY + neckH;
+    var H = botY - bodyTop;
+
+    /* cached stage and lid */
+    var ck = [Math.round(w), Math.round(h), dpr, s.can.finish, body, bandc].join('|');
+    if (this.cacheKey !== ck) {
+      this.cacheKey = ck;
+      this.stage = this.stage || makeLayer(w, h, dpr);
+      this.stage = makeLayer(w, h, dpr);
+      drawStage(this.stage.ctx, w, h, cx, botY, R, ry, dpr);
+      this.lid = makeLayer(w, h, dpr);
+      drawLid(this.lid.ctx, w, h, cx, rimY, lidR, lidRy, f, bandc);
+    }
+
+    ctx.drawImage(this.stage.cv, 0, 0, w, h);
 
     if (!this.tex) this.tex = labelTexture(s);
     var tex = this.tex;
 
-    // stage shadow: wide ambient pool plus a tight contact shadow
-    var sh = ctx.createRadialGradient(cx, bot + ry * .45, R * .1, cx, bot + ry * .45, R * 1.9);
-    sh.addColorStop(0, 'rgba(0,0,0,.50)');
-    sh.addColorStop(.42, 'rgba(0,0,0,.20)');
-    sh.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = sh;
-    ctx.beginPath();
-    ctx.ellipse(cx, bot + ry * .45, R * 1.9, ry * 1.9, 0, 0, TAU);
-    ctx.fill();
-    var ch = ctx.createRadialGradient(cx, bot + ry * .1, R * .05, cx, bot + ry * .1, R * 1.05);
-    ch.addColorStop(0, 'rgba(0,0,0,.55)');
-    ch.addColorStop(.7, 'rgba(0,0,0,.18)');
-    ch.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = ch;
-    ctx.beginPath();
-    ctx.ellipse(cx, bot + ry * .1, R * 1.05, ry * 1.05, 0, 0, TAU);
-    ctx.fill();
+    /* the turning body */
+    var N = Math.max(120, Math.min(460, Math.round(2 * R * dpr)));
+    var cols = [], i, a0, a1, am, nz, phi, d, shade, sp, ev, edge, u, srcW;
 
-    // body: unwrap the label across the visible half-cylinder
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(cx - R, top, R * 2, H);
-    ctx.clip();
-
-    var N = w < 420 ? 150 : 220, i, a0, a1, am, phi, u, srcW, srcX, x0, x1;
     for (i = 0; i < N; i++) {
       a0 = -1 + 2 * i / N;
       a1 = -1 + 2 * (i + 1) / N;
       am = (a0 + a1) / 2;
+      nz = Math.sqrt(Math.max(1e-6, 1 - am * am));
       phi = Math.asin(Math.max(-1, Math.min(1, am)));
+
+      d = KEY.i * Math.max(0, Math.cos(phi - KEY.az))
+        + FILL.i * Math.max(0, Math.cos(phi - FILL.az))
+        + BACK.i * Math.max(0, Math.cos(phi - BACK.az));
+      shade = f.amb + f.diff * d;
+
+      sp = f.spec * (
+            Math.pow(Math.max(0, am * HK[0] + nz * HK[2]), f.shiny * 1.6)
+          + 0.28 * Math.pow(Math.max(0, am * HF[0] + nz * HF[2]), f.shiny * 0.8)
+          + 0.42 * Math.pow(Math.max(0, am * HB[0] + nz * HB[2]), f.shiny * 0.7)
+        );
+      ev = env(2 * phi) * f.env;
+      /* a hard, thin rim on both silhouettes keeps the edge off the background */
+      ev += 0.55 * Math.pow(Math.max(0, Math.cos(phi - 1.40)), 26) * f.env;
+      edge = Math.pow(1 - nz, 2.4) * f.edge;
+
       u = (this.rot + phi) / TAU;
-      u = u - Math.floor(u);
-      srcW = Math.max(1, (1 / TAU) * (2 / N) / Math.sqrt(Math.max(1e-4, 1 - am * am)) * TW);
-      srcX = u * TW - srcW / 2;
-      x0 = cx + a0 * R;
-      x1 = cx + a1 * R;
-      drawWrap(ctx, tex, srcX, srcW, x0, top, (x1 - x0) + 0.7, H);
+      u -= Math.floor(u);
+      srcW = Math.max(1, (1 / TAU) * (2 / N) / nz * TW);
+
+      cols.push({
+        x: cx + a0 * R, w: (a1 - a0) * R + 0.04,
+        srcX: u * TW - srcW / 2, srcW: srcW,
+        dark: Math.max(0, Math.min(.94, 1 - shade + edge * 0.5)),
+        light: Math.max(0, Math.min(.66, sp + ev))
+      });
     }
 
-    // shading: light from the upper left, dark falloff to both edges
-    var lightPhi = -0.62, specPhi = -0.46;
-    var grd = ctx.createLinearGradient(cx - R, 0, cx + R, 0);
-    var stops = 140, k;
-    for (k = 0; k <= stops; k++) {
-      var a = -1 + 2 * k / stops;
-      var ph = Math.asin(Math.max(-1, Math.min(1, a)));
-      var diff = Math.max(0, Math.cos(ph - lightPhi));
-      var shade = f.amb + f.diff * diff * diff;
-      var edge = (1 - f.edge) + f.edge * Math.pow(Math.cos(ph), .45);
-      var lv = shade * edge;
-      var spec = f.spec * Math.pow(Math.max(0, Math.cos(ph - specPhi)), f.pow)
-               + f.wide * Math.pow(Math.max(0, Math.cos(ph - specPhi)), 2.2);
-      var total = lv + spec;
-      var col = (total >= 1)
-        ? 'rgba(255,255,255,' + Math.min(.34, total - 1).toFixed(3) + ')'
-        : 'rgba(0,0,0,' + Math.min(.9, (1 - total)).toFixed(3) + ')';
-      grd.addColorStop(k / stops, col);
-    }
-    ctx.fillStyle = grd;
-    ctx.fillRect(cx - R, top, R * 2, H);
-
-    // rim light down the right edge
-    var rg = ctx.createLinearGradient(cx + R * .70, 0, cx + R, 0);
-    rg.addColorStop(0, 'rgba(255,255,255,0)');
-    rg.addColorStop(.55, 'rgba(255,255,255,' + (f.rim * .45).toFixed(3) + ')');
-    rg.addColorStop(1, 'rgba(255,255,255,' + f.rim.toFixed(3) + ')');
-    ctx.fillStyle = rg;
-    ctx.fillRect(cx + R * .70, top, R * .30, H);
-    ctx.restore();
-
-    // base: dark underside plus a thin bright edge where the can meets the stage
-    var gb = ctx.createLinearGradient(cx, bot - ry, cx, bot + ry);
-    gb.addColorStop(0, mix(s.can.body, '#000', .22));
-    gb.addColorStop(.55, mix(s.can.body, '#000', .42));
-    gb.addColorStop(1, mix(s.can.body, '#000', .58));
-    ctx.fillStyle = gb;
-    ctx.beginPath();
-    ctx.ellipse(cx, bot, R, ry * .95, 0, 0, TAU);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(255,255,255,.07)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(cx, bot, R * .97, ry * .9, 0, .10 * Math.PI, .90 * Math.PI);
-    ctx.stroke();
-
-    // lid: rim, countersink, score line, pull tab
-    var g1 = ctx.createLinearGradient(cx, top - ry, cx, top + ry);
-    g1.addColorStop(0, '#F6F4ED');
-    g1.addColorStop(.34, '#DDDAD0');
-    g1.addColorStop(.72, '#B3B0A6');
-    g1.addColorStop(1, '#8B8980');
-    ctx.fillStyle = g1;
-    ctx.beginPath();
-    ctx.ellipse(cx, top, R, ry, 0, 0, TAU);
-    ctx.fill();
-
-    var g2 = ctx.createLinearGradient(cx, top - ry * .55, cx, top + ry * .95);
-    g2.addColorStop(0, '#C6C3B9');
-    g2.addColorStop(.35, '#DAD7CD');
-    g2.addColorStop(1, '#9E9C93');
-    ctx.fillStyle = g2;
-    ctx.beginPath();
-    ctx.ellipse(cx, top + ry * .16, R * .895, ry * .74, 0, 0, TAU);
-    ctx.fill();
-
-    ctx.strokeStyle = 'rgba(0,0,0,.14)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(cx, top + ry * .16, R * .895, ry * .74, 0, 0, TAU);
-    ctx.stroke();
-
-    // score line around the opening
-    ctx.strokeStyle = 'rgba(0,0,0,.10)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(cx - R * .04, top + ry * .18, R * .62, ry * .50, 0, 0, TAU);
-    ctx.stroke();
-
-    // pull tab, drawn squashed to sit on the lid plane
-    ctx.save();
-    ctx.translate(cx + R * .06, top + ry * .20);
-    ctx.scale(1, .34);
-    var plate = R * .62, ph = R * .40;
-    ctx.beginPath();
-    if (ctx.roundRect) { ctx.roundRect(-plate * .52, -ph * .5, plate, ph, ph * .46); }
-    else {
-      var x0 = -plate * .52, y0 = -ph * .5, w0 = plate, h0 = ph, r0 = ph * .46;
-      ctx.moveTo(x0 + r0, y0);
-      ctx.arcTo(x0 + w0, y0, x0 + w0, y0 + h0, r0);
-      ctx.arcTo(x0 + w0, y0 + h0, x0, y0 + h0, r0);
-      ctx.arcTo(x0, y0 + h0, x0, y0, r0);
-      ctx.arcTo(x0, y0, x0 + w0, y0, r0);
+    /* body silhouette: straight sides, elliptical base */
+    function bodyPath(){
+      ctx.beginPath();
+      ctx.moveTo(cx - R, bodyTop);
+      ctx.lineTo(cx - R, botY);
+      ctx.ellipse(cx, botY, R, ry, 0, Math.PI, 0, true);
+      ctx.lineTo(cx + R, bodyTop);
       ctx.closePath();
     }
-    var gt = ctx.createLinearGradient(0, -ph * .5, 0, ph * .5);
-    gt.addColorStop(0, 'rgba(252,251,246,.92)');
-    gt.addColorStop(.55, 'rgba(226,223,214,.82)');
-    gt.addColorStop(1, 'rgba(176,173,164,.85)');
-    ctx.fillStyle = gt;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.26)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-    // finger hole
+
+    ctx.save();
+    bodyPath();
+    ctx.clip();
+
+    /* label: one slice per device pixel column, sampled without smoothing so
+       the columns tile exactly and no resampling moire appears */
+    var smooth = ctx.imageSmoothingEnabled;
+    ctx.imageSmoothingEnabled = false;
+    for (i = 0; i < N; i++) {
+      drawWrap(ctx, tex, cols[i].srcX, cols[i].srcW, cols[i].x, bodyTop, cols[i].w, H + ry);
+    }
+    ctx.imageSmoothingEnabled = smooth;
+
+    /* light falling from above: the top of the can catches more */
+    var topLight = ctx.createLinearGradient(0, bodyTop, 0, botY);
+    topLight.addColorStop(0, 'rgba(255,255,255,.07)');
+    topLight.addColorStop(.28, 'rgba(255,255,255,.015)');
+    topLight.addColorStop(.62, 'rgba(0,0,0,.02)');
+    topLight.addColorStop(1, 'rgba(0,0,0,.14)');
+    ctx.fillStyle = topLight;
+    ctx.fillRect(cx - R, bodyTop - 1, R * 2, H + ry + 2);
+
+    /* shade: one smooth gradient, so no column seams */
+    var gd = ctx.createLinearGradient(cx - R, 0, cx + R, 0);
+    for (i = 0; i < N; i++) {
+      gd.addColorStop(Math.min(1, i / (N - 1)), 'rgba(0,0,0,' + cols[i].dark.toFixed(3) + ')');
+    }
+    ctx.fillStyle = gd;
+    ctx.fillRect(cx - R, bodyTop - 1, R * 2, H + ry + 2);
+
+    /* light: soft-box bands, dimmer over the paper label, fading toward the base */
+    var lx0 = cx - R - 2, ly0 = bodyTop - 2, lw = R * 2 + 4, lh = H + ry + 4;
+    if (!this.lightLayer || this.lightLayer.w !== lw || this.lightLayer.h !== lh || this.lightLayer.dpr !== dpr) {
+      this.lightLayer = makeLayer(lw, lh, dpr);
+      this.lightLayer.w = lw; this.lightLayer.h = lh; this.lightLayer.dpr = dpr;
+    }
+    var lg = this.lightLayer;
+    lg.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lg.ctx.globalCompositeOperation = 'source-over';
+    lg.ctx.clearRect(0, 0, lw, lh);
+    lg.ctx.translate(-lx0, -ly0);
+    var gl = lg.ctx.createLinearGradient(cx - R, 0, cx + R, 0);
+    for (i = 0; i < N; i++) {
+      gl.addColorStop(Math.min(1, i / (N - 1)), 'rgba(255,255,255,' + cols[i].light.toFixed(3) + ')');
+    }
+    lg.ctx.fillStyle = gl;
+    lg.ctx.fillRect(cx - R, bodyTop - 1, R * 2, H + ry + 2);
+
+    var bandPct = Math.max(0, Math.min(60, Number(s.can.bandHeight) || 0));
+    var bandTop = bodyTop + (TH - bandPct / 100 * TH) / 2 / TH * H;
+    var bandBot = bodyTop + (TH + bandPct / 100 * TH) / 2 / TH * H;
+    var feather = Math.max(1.2, H * 0.0022);
+
+    /* one vertical mask: band dimming x top-to-bottom falloff */
+    var mask = lg.ctx.createLinearGradient(0, bodyTop - 1, 0, botY + ry);
+    var msteps = 72, kk2, yy, fall, bness, mval;
+    for (kk2 = 0; kk2 <= msteps; kk2++) {
+      yy = bodyTop - 1 + (botY + ry - bodyTop + 1) * kk2 / msteps;
+      fall = 1 - 0.30 * Math.max(0, Math.min(1, (yy - bodyTop) / (botY - bodyTop)));
+      bness = 1;
+      if (yy > bandTop - feather && yy < bandBot + feather) {
+        var up = Math.max(0, Math.min(1, (yy - (bandTop - feather)) / (2 * feather)));
+        var dn = Math.max(0, Math.min(1, ((bandBot + feather) - yy) / (2 * feather)));
+        bness = 1 - (1 - f.bandSpec) * Math.min(up, dn);
+      }
+      mval = Math.max(0, Math.min(1, fall * bness));
+      mask.addColorStop(kk2 / msteps, 'rgba(255,255,255,' + mval.toFixed(3) + ')');
+    }
+    lg.ctx.globalCompositeOperation = 'destination-in';
+    lg.ctx.fillStyle = mask;
+    lg.ctx.fillRect(cx - R, bodyTop - 1, R * 2, H + ry + 2);
+    lg.ctx.globalCompositeOperation = 'source-over';
+
+    ctx.drawImage(lg.cv, 0, 0, lw, lh, lx0, ly0, lw, lh);
+
+    /* label edge: a hairline of paper thickness and the shadow it casts */
+    if (bandPct > 1) {
+      ctx.fillStyle = 'rgba(0,0,0,.16)';
+      ctx.fillRect(cx - R, bandTop - 0.7, R * 2, 0.7);
+      ctx.fillRect(cx - R, bandBot, R * 2, 0.8);
+      ctx.fillStyle = 'rgba(255,255,255,.10)';
+      ctx.fillRect(cx - R, bandTop, R * 2, 0.5);
+    }
+
+    /* base darkening where the can meets the floor */
+    var bs = ctx.createLinearGradient(cx, botY - ry * 2.2, cx, botY + ry * .2);
+    bs.addColorStop(0, 'rgba(0,0,0,0)');
+    bs.addColorStop(1, 'rgba(0,0,0,.45)');
+    ctx.fillStyle = bs;
+    ctx.fillRect(cx - R, botY - ry * 2.2, R * 2, ry * 2.4);
+    ctx.restore();
+
+    /* the can's colour spilling onto the floor */
+    var spill = ctx.createLinearGradient(0, botY - 2, 0, botY + Math.min(H * 0.34, h - botY - 4));
+    spill.addColorStop(0, rgba(mix(body, '#000', .25), .18));
+    spill.addColorStop(.45, rgba(mix(body, '#000', .45), .07));
+    spill.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(-plate * .22, 0, R * .105, 0, TAU);
-    ctx.fillStyle = 'rgba(120,118,110,.55)';
+    ctx.ellipse(cx, botY, R * .99, Math.min(H * .34, h - botY - 4), 0, 0, Math.PI);
+    ctx.fillStyle = spill;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.30)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    // rivet
+    ctx.restore();
+
+    /* shoulder between body and rim */
+    var shg = ctx.createLinearGradient(cx, rimY, cx, bodyTop + 2);
+    shg.addColorStop(0, mix(body, '#fff', .34));
+    shg.addColorStop(.45, mix(body, '#fff', .20));
+    shg.addColorStop(1, mix(body, '#fff', .16));
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(plate * .26, 0, R * .045, 0, TAU);
-    ctx.fillStyle = 'rgba(245,244,238,.9)';
+    ctx.moveTo(cx - R, bodyTop + 2);
+    ctx.bezierCurveTo(cx - R, bodyTop - neckH * .35, cx - lidR * 1.03, rimY + neckH * .55, cx - lidR, rimY + 1);
+    ctx.lineTo(cx + lidR, rimY + 1);
+    ctx.bezierCurveTo(cx + lidR * 1.03, rimY + neckH * .55, cx + R, bodyTop - neckH * .35, cx + R, bodyTop + 2);
+    ctx.closePath();
+    ctx.fillStyle = shg;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,.18)';
+    /* the same left key / right falloff, painted over the shoulder */
+    var sg = ctx.createLinearGradient(cx - R, 0, cx + R, 0);
+    var stops = 40, kk;
+    for (kk = 0; kk <= stops; kk++) {
+      var aa = -1 + 2 * kk / stops;
+      var nnz = Math.sqrt(Math.max(1e-6, 1 - aa * aa));
+      var ph = Math.asin(Math.max(-1, Math.min(1, aa)));
+      var dd = KEY.i * Math.max(0, Math.cos(ph - KEY.az)) + FILL.i * Math.max(0, Math.cos(ph - FILL.az));
+      var sh = Math.max(0, Math.min(.9, 1 - (f.amb + f.diff * dd) + Math.pow(1 - nnz, 2) * f.edge * .6));
+      sg.addColorStop(kk / stops, 'rgba(0,0,0,' + sh.toFixed(3) + ')');
+    }
+    ctx.fillStyle = sg;
+    ctx.fill();
+    /* bright rim where the shoulder turns into the lid */
+    ctx.strokeStyle = 'rgba(255,255,255,.35)';
+    ctx.lineWidth = Math.max(1, R * .012);
+    ctx.beginPath();
+    ctx.ellipse(cx, rimY + 1, lidR, lidRy * .35, 0, Math.PI * 1.06, Math.PI * 1.94);
     ctx.stroke();
     ctx.restore();
 
-    // rim highlight along the back of the lid
-    ctx.strokeStyle = 'rgba(255,255,255,.55)';
-    ctx.lineWidth = 1.3;
+    /* the lid */
+    ctx.drawImage(this.lid.cv, 0, 0, w, h);
+
+    /* the foot: a dark recess then a bright arc where it meets the floor */
+    var foot = ctx.createLinearGradient(0, botY - ry * .55, 0, botY + ry * .1);
+    foot.addColorStop(0, 'rgba(0,0,0,0)');
+    foot.addColorStop(.55, 'rgba(0,0,0,.34)');
+    foot.addColorStop(1, 'rgba(0,0,0,.10)');
+    ctx.fillStyle = foot;
     ctx.beginPath();
-    ctx.ellipse(cx, top, R * .995, ry * .99, 0, 1.12 * Math.PI, 1.88 * Math.PI);
+    ctx.ellipse(cx, botY, R * .985, ry * .95, 0, 0, Math.PI);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,244,226,.22)';
+    ctx.lineWidth = Math.max(1, R * .012);
+    ctx.beginPath();
+    ctx.ellipse(cx, botY, R * .985, ry * .95, 0, .10 * Math.PI, .90 * Math.PI);
     ctx.stroke();
   };
 
@@ -1147,6 +1779,7 @@ input[type=range].hy-range{width:100%}
       for (var i = 0; i < instances.length; i++) {
         instances[i].tex = null;
         instances[i].texKey = '';
+        instances[i].cacheKey = '';
         instances[i].render();
       }
     });
