@@ -28,6 +28,28 @@
   --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
   --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
+  --green-rgb:12,42,33;
+  --bone-rgb:243,238,226;
+  --can-1:#061510;
+  --can-2:#081C16;
+  --can-3:#243F37;
+  --can-4:#556A64;
+  --can-5:#0A241C;
+  --can-6:#1F3B33;
+  --band-1:#8D8A83;
+  --band-2:#B4B0A7;
+  --band-3:#F4EFE3;
+  --band-4:#F4F0E5;
+  --band-5:#D6D1C7;
+  --band-6:#F3EFE3;
+  --band-ink:#0A221B;
+  --rim-1:#EDEBE4;
+  --rim-2:#B9B6AC;
+  --rim-3:#8A887E;
+  --rim-inner:#6B6A62;
+  --stage-1:#223D35;
+  --stage-2:#09211A;
+  --stage-3:#061410;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -51,7 +73,7 @@ img{display:block;max-width:100%}
   padding:clamp(14px,1.8vw,22px) var(--pad);pointer-events:none}
 .top a{pointer-events:auto}
 .pill{display:inline-flex;align-items:center;gap:.55em;background:var(--green);color:var(--bone);
-  border:1px solid rgba(243,238,226,.24);border-radius:999px;padding:.62em 1.05em;
+  border:1px solid rgba(var(--bone-rgb),.24);border-radius:999px;padding:.62em 1.05em;
   font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;line-height:1;
   transition:background .45s var(--ease),color .45s var(--ease),border-color .45s var(--ease)}
 .pill:hover{background:var(--bone);color:var(--green);border-color:var(--bone)}
@@ -67,13 +89,13 @@ section{scroll-margin-top:96px}
 .intro__media{position:absolute;inset:0;z-index:0}
 .intro__media img{width:100%;height:100%;object-fit:cover;opacity:.92;transform:scale(1.04)}
 .intro__media::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(12,42,33,.55) 0%,rgba(12,42,33,.12) 38%,rgba(12,42,33,.86) 100%)}
+  background:linear-gradient(180deg,rgba(var(--green-rgb),.55) 0%,rgba(var(--green-rgb),.12) 38%,rgba(var(--green-rgb),.86) 100%)}
 .intro__inner{position:relative;z-index:1;width:100%;max-width:var(--maxw);margin:0 auto}
 .eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;opacity:.78}
 .intro h1{font-size:clamp(2.9rem,7.4vw,6.6rem);max-width:20ch;margin:clamp(16px,2.4vw,26px) 0 clamp(20px,2.6vw,32px)}
-.intro__sub{max-width:44ch;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.5;color:rgba(243,238,226,.86)}
+.intro__sub{max-width:44ch;font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.5;color:rgba(var(--bone-rgb),.86)}
 .intro__foot{display:flex;align-items:center;gap:14px;margin-top:clamp(34px,6vh,64px);font-size:.68rem;
-  letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,226,.62)}
+  letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--bone-rgb),.62)}
 .intro__foot .line{width:clamp(40px,7vw,90px);height:1px;background:currentColor;opacity:.5}
 
 /* scenes */
@@ -92,8 +114,8 @@ section{scroll-margin-top:96px}
 .chips{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,28px);
   margin:clamp(28px,4vw,44px) 0 0;padding:0}
 .chips li{border-top:1px solid currentColor;padding-top:14px}
-.scene--green .chips li{border-top-color:rgba(243,238,226,.32)}
-.scene--bone .chips li{border-top-color:rgba(12,42,33,.28)}
+.scene--green .chips li{border-top-color:rgba(var(--bone-rgb),.32)}
+.scene--bone .chips li{border-top-color:rgba(var(--green-rgb),.28)}
 .chip__num{display:block;font-family:var(--serif);font-size:clamp(1.35rem,2.2vw,1.85rem);line-height:1;margin-bottom:8px}
 .chip__label{display:block;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;line-height:1.35;opacity:.72}
 
@@ -105,8 +127,8 @@ section{scroll-margin-top:96px}
 .caption{margin-top:12px;font-size:.63rem;letter-spacing:.13em;text-transform:uppercase;opacity:.5}
 
 /* expander */
-.more{margin-top:clamp(26px,3.4vw,38px);max-width:52ch;border-top:1px solid rgba(12,42,33,.2)}
-.scene--green .more{border-top-color:rgba(243,238,226,.24)}
+.more{margin-top:clamp(26px,3.4vw,38px);max-width:52ch;border-top:1px solid rgba(var(--green-rgb),.2)}
+.scene--green .more{border-top-color:rgba(var(--bone-rgb),.24)}
 .more__btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;
   background:none;border:0;color:inherit;font:inherit;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
   padding:16px 0;cursor:pointer;text-align:left}
@@ -126,14 +148,14 @@ section{scroll-margin-top:96px}
 .scene--flavours h2{max-width:24ch}
 .flavours{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);
   margin-top:clamp(34px,4.6vw,58px)}
-.flavour{background:var(--green-2);border:1px solid rgba(243,238,226,.13);display:flex;flex-direction:column}
+.flavour{background:var(--green-2);border:1px solid rgba(var(--bone-rgb),.13);display:flex;flex-direction:column}
 .flavour__img{aspect-ratio:1/1;overflow:hidden}
 .flavour__img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .flavour:hover .flavour__img img{transform:scale(1.04)}
 .flavour__body{padding:clamp(18px,2vw,26px);display:flex;flex-direction:column;gap:10px;flex:1}
 .flavour h3{font-size:clamp(1.3rem,1.8vw,1.6rem);line-height:1.1}
-.flavour__comp{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(243,238,226,.6);line-height:1.5}
-.flavour__taste{font-size:.95rem;line-height:1.55;color:rgba(243,238,226,.86);margin-top:auto}
+.flavour__comp{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(var(--bone-rgb),.6);line-height:1.5}
+.flavour__taste{font-size:.95rem;line-height:1.55;color:rgba(var(--bone-rgb),.86);margin-top:auto}
 
 /* signup */
 .taste{background:var(--green);color:var(--bone);padding:clamp(64px,9vh,120px) var(--pad) clamp(80px,12vh,150px)}
@@ -144,7 +166,7 @@ section{scroll-margin-top:96px}
 .taste form{display:grid;gap:18px}
 .field{display:grid;gap:8px}
 .field label{font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;opacity:.62}
-.field input{background:none;border:0;border-bottom:1px solid rgba(243,238,226,.35);color:var(--bone);
+.field input{background:none;border:0;border-bottom:1px solid rgba(var(--bone-rgb),.35);color:var(--bone);
   font:inherit;font-size:1rem;padding:10px 0;border-radius:0;transition:border-color .4s ease}
 .field input:focus{outline:none;border-bottom-color:var(--bone)}
 .btn{margin-top:8px;justify-self:start;background:var(--bone);color:var(--green);border:0;border-radius:999px;
@@ -157,15 +179,15 @@ section{scroll-margin-top:96px}
 .form__msg.on{opacity:.9}
 
 /* footer */
-.foot{background:var(--green);color:rgba(243,238,226,.72);border-top:1px solid rgba(243,238,226,.14);
+.foot{background:var(--green);color:rgba(var(--bone-rgb),.72);border-top:1px solid rgba(var(--bone-rgb),.14);
   padding:clamp(40px,6vh,64px) var(--pad) clamp(34px,5vh,52px);font-size:.76rem;letter-spacing:.02em}
 .foot__inner{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:26px}
 .foot__mark{font-family:var(--serif);font-size:1.35rem;color:var(--bone);letter-spacing:.01em;margin-bottom:8px}
 .foot strong{color:var(--bone);font-weight:400}
-.foot a{border-bottom:1px solid rgba(243,238,226,.28);padding-bottom:1px}
+.foot a{border-bottom:1px solid rgba(var(--bone-rgb),.28);padding-bottom:1px}
 .foot a:hover{border-bottom-color:var(--bone);color:var(--bone)}
 .foot__fine{max-width:var(--maxw);margin:clamp(28px,4vh,44px) auto 0;display:flex;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(243,238,226,.42)}
+  gap:20px;flex-wrap:wrap;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--bone-rgb),.42)}
 
 /* motion */
 .js .reveal{opacity:0;transform:translateY(20px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -196,6 +218,82 @@ section{scroll-margin-top:96px}
   .frame img{transform:none}
   *{animation:none!important;transition-duration:.01ms!important}
 }
+
+/* ---- can + editor ---- */
+/* ---- the can (vector pack concept) ---- */
+.frame--can{aspect-ratio:4/5;background:
+  radial-gradient(120% 78% at 50% 10%, var(--stage-1) 0%, var(--stage-2) 56%, var(--stage-3) 100%)}
+.frame--can::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.20) 100%)}
+.canSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame--can .canSvg{position:absolute}
+@media (max-width:900px){ .frame--can{aspect-ratio:4/5} }
+
+/* ---- editor (built only in edit mode) ---- */
+.hy-fab{position:fixed;right:16px;bottom:16px;z-index:200;display:inline-flex;align-items:center;gap:8px;
+  background:#F3EEE2;color:#0C2A21;border:0;border-radius:999px;padding:.9em 1.15em;
+  font:600 11px/1 'Inter',system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+  cursor:pointer;box-shadow:0 10px 34px rgba(0,0,0,.38)}
+.hy-fab:hover{background:#fff}
+.hy-fab-dot{width:6px;height:6px;border-radius:50%;background:#0C2A21;opacity:.65}
+.hy-panel{position:fixed;top:0;right:0;bottom:0;width:min(372px,94vw);z-index:210;
+  background:rgba(9,14,12,.965);color:#F3EEE2;border-left:1px solid rgba(255,255,255,.12);
+  transform:translateX(102%);transition:transform .5s cubic-bezier(.16,1,.3,1);
+  overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 30px;
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.hy-panel.is-open{transform:none}
+.hy-panel.is-open ~ .hy-fab{display:none}
+.hy-editing .hy-fab{display:none}
+.hy-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.hy-kicker{margin:0 0 6px;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;opacity:.55}
+.hy-title{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:1.6rem;line-height:1;letter-spacing:-.01em;color:#F3EEE2}
+.hy-x{background:none;border:0;color:#F3EEE2;font-size:1.5rem;line-height:1;padding:2px 6px;cursor:pointer;opacity:.7}
+.hy-x:hover{opacity:1}
+.hy-preview{position:relative;height:200px;border-radius:12px;overflow:hidden;margin:0 0 20px;
+  border:1px solid rgba(255,255,255,.08);
+  background:radial-gradient(120% 78% at 50% 10%, var(--stage-1) 0%, var(--stage-2) 56%, var(--stage-3) 100%)}
+.hy-preview .canSvg{position:absolute;inset:0;width:100%;height:100%}
+.hy-group{margin-bottom:18px}
+.hy-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.62;margin-bottom:8px}
+.hy-hex{font-size:.66rem;letter-spacing:.08em;opacity:.85;font-variant-numeric:tabular-nums}
+.hy-row{display:flex;align-items:center;gap:10px}
+.hy-row input[type=color]{width:54px;height:40px;padding:0;border:1px solid rgba(255,255,255,.2);
+  border-radius:9px;background:none;cursor:pointer}
+.hy-row input[type=color]::-webkit-color-swatch-wrapper{padding:3px}
+.hy-row input[type=color]::-webkit-color-swatch{border:0;border-radius:6px}
+.hy-text{flex:1;min-width:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;color:#F3EEE2;font:400 14px/1 'Inter',system-ui,sans-serif;letter-spacing:.06em;
+  padding:12px 12px;text-transform:uppercase}
+.hy-text:focus{outline:none;border-color:rgba(243,238,226,.55);background:rgba(255,255,255,.1)}
+input[type=range].hy-range{width:100%}
+#hyBandH{width:100%;accent-color:#F3EEE2;margin:2px 0 0}
+.hy-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hy-seg button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:#F3EEE2;
+  border-radius:9px;padding:11px 6px;font:500 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;transition:background .25s ease,border-color .25s ease}
+.hy-seg button:hover{background:rgba(255,255,255,.1)}
+.hy-seg button[aria-pressed="true"]{background:#F3EEE2;border-color:#F3EEE2;color:#0C2A21}
+.hy-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 14px}
+.hy-primary{grid-column:1 / -1;background:#F3EEE2;color:#0C2A21;border:0;border-radius:10px;
+  padding:14px 12px;font:600 11px/1 'Inter',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.hy-primary:hover{background:#fff}
+.hy-ghost{background:none;border:1px solid rgba(255,255,255,.2);color:#F3EEE2;border-radius:10px;
+  padding:12px 8px;font:500 10.5px/1 'Inter',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.hy-ghost:hover{border-color:rgba(255,255,255,.45)}
+.hy-note{margin:0;font-size:.72rem;line-height:1.5;opacity:.5;transition:opacity .3s ease}
+.hy-note.on{opacity:.95}
+.hy-code{white-space:pre-wrap;word-break:break-word;font:11px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);border-radius:10px;
+  padding:11px;margin:12px 0 0;max-height:180px;overflow:auto;color:rgba(243,238,226,.82)}
+@media (max-width:700px){
+  .hy-panel{top:auto;left:0;right:0;width:auto;height:min(76vh,620px);border-left:0;
+    border-top:1px solid rgba(255,255,255,.14);border-radius:18px 18px 0 0;transform:translateY(103%)}
+  .hy-panel.is-open{transform:none}
+  .hy-preview{height:210px;margin-bottom:16px}
+}
+
 </style>
 </head>
 <body>
@@ -311,8 +409,109 @@ section{scroll-margin-top:96px}
         </div>
       </div>
       <div class="scene__media reveal">
-        <div class="frame"><img src="can.jpg" alt="The unbranded Hybrid can, matte deep green with a bone white band, standing on stone" data-fade loading="lazy" width="959" height="1198"></div>
-        <p class="caption">Concept visual, not the finished pack</p>
+        <div class="frame frame--can">
+          <svg class="canSvg" viewBox="66 60 348 620" role="img" aria-label="Hybrid 250 ml can, pack concept">
+            <defs>
+              <linearGradient id="cgBody" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color:var(--can-1)"/>
+                <stop offset=".06" style="stop-color:var(--can-2)"/>
+                <stop offset=".22" style="stop-color:var(--can-3)"/>
+                <stop offset=".34" style="stop-color:var(--can-4)"/>
+                <stop offset=".44" style="stop-color:var(--can-3)"/>
+                <stop offset=".62" style="stop-color:var(--can-5)"/>
+                <stop offset=".82" style="stop-color:var(--can-2)"/>
+                <stop offset=".93" style="stop-color:var(--can-6)"/>
+                <stop offset="1" style="stop-color:var(--can-1)"/>
+              </linearGradient>
+              <linearGradient id="cgBand" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color:var(--band-1)"/>
+                <stop offset=".06" style="stop-color:var(--band-2)"/>
+                <stop offset=".22" style="stop-color:var(--band-3)"/>
+                <stop offset=".34" style="stop-color:var(--band-4)"/>
+                <stop offset=".44" style="stop-color:var(--band-3)"/>
+                <stop offset=".62" style="stop-color:var(--band-5)"/>
+                <stop offset=".82" style="stop-color:var(--band-2)"/>
+                <stop offset=".93" style="stop-color:var(--band-6)"/>
+                <stop offset="1" style="stop-color:var(--band-1)"/>
+              </linearGradient>
+              <linearGradient id="cgLid" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#77756C"/>
+                <stop offset=".22" stop-color="#A9A69B"/>
+                <stop offset=".5" stop-color="#8B8980"/>
+                <stop offset=".74" stop-color="#B0ADA2"/>
+                <stop offset="1" stop-color="#7D7B72"/>
+              </linearGradient>
+              <linearGradient id="cgHi" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="cgV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#000000" stop-opacity=".34"/>
+                <stop offset=".1" stop-color="#000000" stop-opacity=".06"/>
+                <stop offset=".2" stop-color="#000000" stop-opacity="0"/>
+                <stop offset=".84" stop-color="#000000" stop-opacity="0"/>
+                <stop offset="1" stop-color="#000000" stop-opacity=".34"/>
+              </linearGradient>
+              <linearGradient id="cgBase" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color:var(--can-1)"/>
+                <stop offset=".3" style="stop-color:var(--can-3)"/>
+                <stop offset=".58" style="stop-color:var(--can-2)"/>
+                <stop offset="1" style="stop-color:var(--can-1)"/>
+              </linearGradient>
+              <radialGradient id="cgShadow" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#000000" stop-opacity=".5"/>
+                <stop offset=".45" stop-color="#000000" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="cgBlurS" filterUnits="userSpaceOnUse" x="120" y="60" width="260" height="580">
+                <feGaussianBlur stdDeviation="5"/>
+              </filter>
+              <filter id="cgBlurM" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="700">
+                <feGaussianBlur stdDeviation="6"/>
+              </filter>
+              <filter id="cgBlurX" filterUnits="userSpaceOnUse" x="120" y="60" width="260" height="580">
+                <feGaussianBlur stdDeviation="2.5"/>
+              </filter>
+              <clipPath id="cgClip">
+                <path d="M130,164 C130,134 134,116 146,108 L146,104 L334,104 L334,108 C346,116 350,134 350,164 L350,584 C350,598 344,606 330,606 L150,606 C136,606 130,598 130,584 Z"/>
+              </clipPath>
+            </defs>
+          
+            <ellipse cx="240" cy="628" rx="148" ry="22" fill="url(#cgShadow)"/>
+            <ellipse cx="240" cy="608" rx="96" ry="10" fill="#000000" opacity=".3" filter="url(#cgBlurM)"/>
+          
+            <g clip-path="url(#cgClip)">
+              <path d="M130,164 C130,134 134,116 146,108 L146,104 L334,104 L334,108 C346,116 350,134 350,164 L350,584 C350,598 344,606 330,606 L150,606 C136,606 130,598 130,584 Z" fill="url(#cgBody)"/>
+              <rect class="can-band" x="118" y="300" width="244" height="120" fill="url(#cgBand)"/>
+              <rect class="can-edge can-edge--t" x="118" y="300" width="244" height="2" fill="#000000" opacity=".13"/>
+              <rect class="can-edge can-edge--b" x="118" y="418" width="244" height="2" fill="#000000" opacity=".13"/>
+              <text class="can-word" x="240" y="366" text-anchor="middle" fill="var(--band-ink)" font-family="'Instrument Serif',Georgia,serif" font-size="44">HYBRID</text>
+              <rect class="can-hi-wide" x="130" y="100" width="220" height="510" fill="url(#cgHi)" opacity=".16"/>
+              <rect class="can-hi-streak" x="198" y="100" width="18" height="510" fill="#ffffff" opacity=".18" filter="url(#cgBlurS)"/>
+              <rect class="can-hi-bounce" x="332" y="120" width="9" height="470" fill="#ffffff" opacity=".1" filter="url(#cgBlurS)"/>
+              <rect x="130" y="100" width="220" height="510" fill="url(#cgV)"/>
+              <ellipse cx="240" cy="112" rx="96" ry="14" fill="#000000" opacity=".35" filter="url(#cgBlurM)"/>
+            </g>
+          
+            <ellipse cx="240" cy="104" rx="100" ry="13.6" fill="var(--rim-2)"/>
+            <ellipse cx="240" cy="103.2" rx="100" ry="13.6" fill="none" stroke="var(--rim-1)" stroke-width="1.4" opacity=".95"/>
+            <ellipse cx="240" cy="104.6" rx="93" ry="11.4" fill="var(--rim-inner)"/>
+            <ellipse cx="240" cy="105" rx="87" ry="9.4" fill="url(#cgLid)"/>
+            <ellipse cx="240" cy="105" rx="87" ry="9.4" fill="none" stroke="#000000" stroke-opacity=".22" stroke-width=".9"/>
+            <ellipse cx="226" cy="101" rx="34" ry="4.4" fill="#ffffff" opacity=".16"/>
+            <g class="can-tab">
+              <rect x="215" y="99.4" width="46" height="10.2" rx="5.1" fill="var(--rim-3)"/>
+              <rect x="215" y="99.4" width="46" height="10.2" rx="5.1" fill="none" stroke="#000000" stroke-opacity=".2" stroke-width=".7"/>
+              <rect x="215.8" y="100" width="44.4" height="3.6" rx="1.8" fill="#ffffff" opacity=".3"/>
+              <ellipse cx="238" cy="104.5" rx="4.6" ry="2.6" fill="var(--rim-inner)"/>
+            </g>
+          
+            <ellipse cx="240" cy="604" rx="109" ry="9" fill="url(#cgBase)" opacity=".95"/>
+            <path d="M131,596 C132,603 140,607 152,607 L328,607 C340,607 348,603 349,596" fill="none" stroke="#C8C5BA" stroke-width="1.6" opacity=".55"/>
+          </svg>
+        </div>
+        <p class="caption">Pack concept, drawn not photographed. Artwork and photography to follow.</p>
       </div>
     </div>
   </section>
@@ -522,6 +721,402 @@ section{scroll-margin-top:96px}
     form.querySelector('.btn').style.opacity = '.55';
   });
 })();
+</script>
+<script type="application/json" id="hybrid-settings">
+{
+  "can": {
+    "body": "#0C2A21",
+    "band": "#F3EEE2",
+    "bandHeight": 24,
+    "finish": "satin"
+  }
+}
+</script>
+<script>
+/* Hybrid can — settings loader and renderer. Runs on every visit. */
+(function(){
+  'use strict';
+  var BODY_TOP = 150, BODY_BOT = 606, BODY_H = BODY_BOT - BODY_TOP;
+
+  var DEFAULTS = { can: { body: '#0C2A21', band: '#F3EEE2', bandHeight: 24, finish: 'satin' } };
+
+  function isObj(v){ return v && typeof v === 'object' && !Array.isArray(v); }
+  function merge(a, b){
+    var o = {}, k;
+    for (k in a) if (Object.prototype.hasOwnProperty.call(a, k)) o[k] = a[k];
+    if (!b) return o;
+    for (k in b) if (Object.prototype.hasOwnProperty.call(b, k)) {
+      o[k] = (isObj(a && a[k]) && isObj(b[k])) ? merge(a[k], b[k]) : b[k];
+    }
+    return o;
+  }
+  function norm(h){
+    h = String(h || '').trim();
+    if (/^#?[0-9a-f]{3}$/i.test(h)) {
+      h = h.replace('#', '');
+      h = '#' + h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    }
+    if (!/^#[0-9a-f]{6}$/i.test(h)) return null;
+    return h.toUpperCase();
+  }
+  function rgb(h){
+    h = norm(h) || '#000000';
+    return [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+  }
+  function mix(h, to, amt){
+    var c = rgb(h), t = (to === '#fff') ? [255,255,255] : [0,0,0], f = Math.max(0, Math.min(1, amt));
+    var o = [0,1,2].map(function(i){ return Math.round(c[i] + (t[i] - c[i]) * f); });
+    return '#' + o.map(function(v){ return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase();
+  }
+  function lum(h){
+    var c = rgb(h);
+    return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255;
+  }
+
+  var FINISH = {
+    matte: { wide: .07, streak: 0,   bounce: 0,   sw: 26, blur: 'cgBlurS', lift: .16 },
+    satin: { wide: .16, streak: .16, bounce: .08, sw: 20, blur: 'cgBlurS', lift: .28 },
+    gloss: { wide: .23, streak: .38, bounce: .18, sw: 13, blur: 'cgBlurX', lift: .34 }
+  };
+
+  function apply(s){
+    s = merge(DEFAULTS, s || {});
+    var fin = FINISH[s.can.finish] ? s.can.finish : 'satin';
+    var f = FINISH[fin];
+    var b = norm(s.can.body) || DEFAULTS.can.body;
+    var d = norm(s.can.band) || DEFAULTS.can.band;
+    var st = document.documentElement.style;
+
+    st.setProperty('--can-1', mix(b, '#000', .50));
+    st.setProperty('--can-2', mix(b, '#000', .34));
+    st.setProperty('--can-3', mix(b, '#fff', .10));
+    st.setProperty('--can-4', mix(b, '#fff', f.lift));
+    st.setProperty('--can-5', mix(b, '#000', .15));
+    st.setProperty('--can-6', mix(b, '#fff', .08));
+
+    var bl = (fin === 'gloss') ? .46 : .42;
+    st.setProperty('--band-1', mix(d, '#000', bl));
+    st.setProperty('--band-2', mix(d, '#000', .26));
+    st.setProperty('--band-3', mix(d, '#fff', .05));
+    st.setProperty('--band-4', mix(d, '#fff', (fin === 'gloss') ? .20 : .12));
+    st.setProperty('--band-5', mix(d, '#000', .12));
+    st.setProperty('--band-6', mix(d, '#fff', .04));
+    st.setProperty('--band-ink', lum(d) > .52 ? mix(b, '#000', .18) : mix(d, '#fff', .88));
+
+    st.setProperty('--rim-1', '#EDEBE4');
+    st.setProperty('--rim-2', '#B9B6AC');
+    st.setProperty('--rim-3', '#8A887E');
+    st.setProperty('--rim-inner', '#6B6A62');
+
+    st.setProperty('--stage-1', mix(b, '#fff', .09));
+    st.setProperty('--stage-2', mix(b, '#000', .22));
+    st.setProperty('--stage-3', mix(b, '#000', .52));
+
+    var pct = Number(s.can.bandHeight);
+    if (!isFinite(pct)) pct = DEFAULTS.can.bandHeight;
+    pct = Math.max(0, Math.min(60, pct));
+    var h = pct / 100 * BODY_H;
+    var top = BODY_TOP + (BODY_H - h) / 2;
+
+    var svgs = document.querySelectorAll('.canSvg');
+    for (var i = 0; i < svgs.length; i++) {
+      var svg = svgs[i];
+      var band = svg.querySelector('.can-band');
+      var et = svg.querySelector('.can-edge--t');
+      var eb = svg.querySelector('.can-edge--b');
+      var word = svg.querySelector('.can-word');
+      var wide = svg.querySelector('.can-hi-wide');
+      var streak = svg.querySelector('.can-hi-streak');
+      var bounce = svg.querySelector('.can-hi-bounce');
+
+      if (band) {
+        band.setAttribute('y', top.toFixed(1));
+        band.setAttribute('height', h.toFixed(1));
+        band.style.display = h > 1 ? '' : 'none';
+      }
+      if (et) { et.setAttribute('y', top.toFixed(1)); et.style.display = h > 1 ? '' : 'none'; }
+      if (eb) { eb.setAttribute('y', (top + h - 2).toFixed(1)); eb.style.display = h > 1 ? '' : 'none'; }
+      if (word) {
+        var fs = Math.min(h * 0.5, 58);
+        if (h > 34) {
+          word.style.display = '';
+          word.setAttribute('font-size', fs.toFixed(1));
+          word.setAttribute('y', (top + h / 2 + fs * 0.34).toFixed(1));
+          word.setAttribute('letter-spacing', (fs * 0.13).toFixed(1));
+        } else {
+          word.style.display = 'none';
+        }
+      }
+      if (wide) wide.setAttribute('opacity', f.wide);
+      if (streak) {
+        streak.setAttribute('opacity', f.streak);
+        streak.setAttribute('x', (fin === 'gloss' ? 204 : 196));
+        streak.setAttribute('width', f.sw);
+        streak.setAttribute('filter', 'url(#' + f.blur + ')');
+      }
+      if (bounce) bounce.setAttribute('opacity', f.bounce);
+    }
+    return s;
+  }
+
+  function readBaked(){
+    var el = document.getElementById('hybrid-settings');
+    if (!el) return {};
+    try { return JSON.parse(el.textContent || '{}') || {}; } catch (e) { return {}; }
+  }
+
+  var baked = readBaked();
+  var state = apply(baked);
+
+  window.HybridCan = {
+    defaults: DEFAULTS,
+    baked: baked,
+    state: state,
+    merge: merge,
+    apply: apply,
+    norm: norm,
+    lum: lum,
+    mix: mix
+  };
+})();
+
+</script>
+<script>
+/* Hybrid can editor — only builds itself when the page is opened with ?edit */
+(function(){
+  'use strict';
+  var H = window.HybridCan;
+  if (!H) return;
+  var q = (location.search || '') + (location.hash || '');
+  var EDIT = /[?&#]edit(=1|&|$)/.test(q);
+  if (!EDIT) return;
+
+  var KEY = 'hybrid.can.v1';
+  var stored = {};
+  try { stored = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { stored = {}; }
+
+  var state = H.merge(H.merge(H.defaults, H.baked), stored);
+
+  var FINISHES = [
+    ['matte', 'Matte'],
+    ['satin', 'Satin'],
+    ['gloss', 'Gloss']
+  ];
+
+  var panel = document.createElement('div');
+  panel.className = 'hy-panel';
+  panel.id = 'hyPanel';
+  panel.setAttribute('role', 'dialog');
+  panel.setAttribute('aria-label', 'Can editor');
+  panel.innerHTML = [
+    '<div class="hy-head">',
+      '<div>',
+        '<p class="hy-kicker">Edit mode</p>',
+        '<h3 class="hy-title">The can</h3>',
+      '</div>',
+      '<button class="hy-x" id="hyClose" type="button" aria-label="Close editor">&times;</button>',
+    '</div>',
+    '<div class="hy-preview" id="hyPreview"></div>',
+    '<div class="hy-group">',
+      '<div class="hy-label"><span>Body colour</span><span class="hy-hex" id="hyBodyHex"></span></div>',
+      '<div class="hy-row">',
+        '<input type="color" id="hyBody" aria-label="Can body colour">',
+        '<input type="text" class="hy-text" id="hyBodyTxt" spellcheck="false" autocomplete="off" aria-label="Can body colour hex">',
+      '</div>',
+    '</div>',
+    '<div class="hy-group">',
+      '<div class="hy-label"><span>Band colour</span><span class="hy-hex" id="hyBandHex"></span></div>',
+      '<div class="hy-row">',
+        '<input type="color" id="hyBand" aria-label="Band colour">',
+        '<input type="text" class="hy-text" id="hyBandTxt" spellcheck="false" autocomplete="off" aria-label="Band colour hex">',
+      '</div>',
+    '</div>',
+    '<div class="hy-group">',
+      '<div class="hy-label"><span>Band height</span><span class="hy-hex" id="hyBandVal"></span></div>',
+      '<input type="range" id="hyBandH" min="0" max="60" step="1" aria-label="Band height">',
+    '</div>',
+    '<div class="hy-group">',
+      '<div class="hy-label"><span>Finish</span></div>',
+      '<div class="hy-seg" id="hySeg">',
+        FINISHES.map(function(f){
+          return '<button type="button" data-finish="' + f[0] + '">' + f[1] + '</button>';
+        }).join(''),
+      '</div>',
+    '</div>',
+    '<div class="hy-actions">',
+      '<button class="hy-primary" id="hyCopy" type="button">Copy settings</button>',
+      '<button class="hy-ghost" id="hyDownload" type="button">Download .json</button>',
+      '<button class="hy-ghost" id="hyReset" type="button">Reset</button>',
+    '</div>',
+    '<p class="hy-note" id="hyStatus">Saved on this device as you go. Send the block below to make it the live page.</p>',
+    '<pre class="hy-code" id="hyCode"></pre>'
+  ].join('');
+  document.body.appendChild(panel);
+
+  var fab = document.createElement('button');
+  fab.className = 'hy-fab';
+  fab.id = 'hyFab';
+  fab.type = 'button';
+  fab.innerHTML = '<span class="hy-fab-dot"></span>Edit can';
+  document.body.appendChild(fab);
+
+  var preview = document.getElementById('hyPreview');
+  var src = document.querySelector('.frame--can .canSvg');
+  if (src) preview.appendChild(src.cloneNode(true));
+
+  var el = {
+    body: document.getElementById('hyBody'),
+    bodyTxt: document.getElementById('hyBodyTxt'),
+    bodyHex: document.getElementById('hyBodyHex'),
+    band: document.getElementById('hyBand'),
+    bandTxt: document.getElementById('hyBandTxt'),
+    bandHex: document.getElementById('hyBandHex'),
+    bandH: document.getElementById('hyBandH'),
+    bandVal: document.getElementById('hyBandVal'),
+    seg: document.getElementById('hySeg'),
+    code: document.getElementById('hyCode'),
+    status: document.getElementById('hyStatus'),
+    copy: document.getElementById('hyCopy'),
+    download: document.getElementById('hyDownload'),
+    reset: document.getElementById('hyReset')
+  };
+
+  function payload(){
+    return { can: {
+      body: state.can.body,
+      band: state.can.band,
+      bandHeight: state.can.bandHeight,
+      finish: state.can.finish
+    } };
+  }
+
+  function block(){
+    return '<script type="application/json" id="hybrid-settings">\n'
+      + JSON.stringify(payload(), null, 2)
+      + '\n<\/script>';
+  }
+
+  function sync(skip){
+    el.body.value = state.can.body;
+    if (skip !== 'bodyTxt') el.bodyTxt.value = state.can.body;
+    el.bodyHex.textContent = state.can.body;
+    el.band.value = state.can.band;
+    if (skip !== 'bandTxt') el.bandTxt.value = state.can.band;
+    el.bandHex.textContent = state.can.band;
+    el.bandH.value = state.can.bandHeight;
+    el.bandVal.textContent = state.can.bandHeight + '%';
+    var btns = el.seg.querySelectorAll('button');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-finish') === state.can.finish ? 'true' : 'false');
+    }
+  }
+
+  var statusTimer = null;
+  function flash(msg){
+    el.status.textContent = msg;
+    el.status.classList.add('on');
+    clearTimeout(statusTimer);
+    statusTimer = setTimeout(function(){
+      el.status.textContent = 'Saved on this device as you go. Send the block below to make it the live page.';
+      el.status.classList.remove('on');
+    }, 1600);
+  }
+
+  function commit(say, skip){
+    H.apply(state);
+    sync(skip);
+    el.code.textContent = block();
+    try { localStorage.setItem(KEY, JSON.stringify(payload())); } catch (e) {}
+    if (say) flash(say);
+  }
+
+  function setColour(which, value){
+    var v = H.norm(value);
+    if (!v) return false;
+    state.can[which] = v;
+    commit(null, which === 'body' ? 'bodyTxt' : 'bandTxt');
+    return true;
+  }
+
+  el.body.addEventListener('input', function(){ setColour('body', el.body.value); });
+  el.band.addEventListener('input', function(){ setColour('band', el.band.value); });
+  el.bodyTxt.addEventListener('input', function(){ setColour('body', el.bodyTxt.value); });
+  el.bandTxt.addEventListener('input', function(){ setColour('band', el.bandTxt.value); });
+  el.bodyTxt.addEventListener('blur', function(){ sync(); });
+  el.bandTxt.addEventListener('blur', function(){ sync(); });
+  el.bandH.addEventListener('input', function(){
+    state.can.bandHeight = Number(el.bandH.value);
+    commit();
+  });
+  el.seg.addEventListener('click', function(ev){
+    var b = ev.target.closest('button');
+    if (!b) return;
+    state.can.finish = b.getAttribute('data-finish');
+    commit();
+  });
+
+  el.reset.addEventListener('click', function(){
+    state = H.merge(H.merge(H.defaults, H.baked), {});
+    commit('Reset to the published can');
+  });
+
+  el.copy.addEventListener('click', function(){
+    var text = block();
+    function done(){
+      el.copy.textContent = 'Copied';
+      setTimeout(function(){ el.copy.textContent = 'Copy settings'; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { flash('Copy failed — select the block below and copy it.'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  el.download.addEventListener('click', function(){
+    var blob = new Blob([JSON.stringify(payload(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'hybrid-can-settings.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  });
+
+  function open(force){
+    var on = force !== undefined ? force : !panel.classList.contains('is-open');
+    panel.classList.toggle('is-open', on);
+    document.documentElement.classList.toggle('hy-editing', on);
+  }
+  fab.addEventListener('click', function(){ open(true); });
+  document.getElementById('hyClose').addEventListener('click', function(){ open(false); });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape' && panel.classList.contains('is-open')) { open(false); return; }
+    if (ev.shiftKey && (ev.key === 'E' || ev.key === 'e')) {
+      var t = ev.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+      ev.preventDefault();
+      open();
+    }
+  });
+
+  document.documentElement.classList.add('hy-edit');
+  commit();
+  open(true);
+})();
+
 </script>
 </body>
 </html>
