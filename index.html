@@ -225,8 +225,11 @@ section{scroll-margin-top:96px}
   radial-gradient(120% 78% at 50% 10%, var(--stage-1) 0%, var(--stage-2) 56%, var(--stage-3) 100%)}
 .frame--can::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.20) 100%)}
-.canSvg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.frame--can .canSvg{position:absolute}
+.can3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:grab}
+.can3d.is-dragging{cursor:grabbing}
+.can3d:focus-visible{outline:2px solid rgba(243,238,226,.55);outline-offset:6px}
+.frame--can .can3d{position:absolute}
 @media (max-width:900px){ .frame--can{aspect-ratio:4/5} }
 
 /* ---- editor (built only in edit mode) ---- */
@@ -253,7 +256,7 @@ section{scroll-margin-top:96px}
 .hy-preview{position:relative;height:200px;border-radius:12px;overflow:hidden;margin:0 0 20px;
   border:1px solid rgba(255,255,255,.08);
   background:radial-gradient(120% 78% at 50% 10%, var(--stage-1) 0%, var(--stage-2) 56%, var(--stage-3) 100%)}
-.hy-preview .canSvg{position:absolute;inset:0;width:100%;height:100%}
+.hy-preview .can3d{position:absolute;inset:0;width:100%;height:100%}
 .hy-group{margin-bottom:18px}
 .hy-label{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
   font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;opacity:.62;margin-bottom:8px}
@@ -410,106 +413,7 @@ input[type=range].hy-range{width:100%}
       </div>
       <div class="scene__media reveal">
         <div class="frame frame--can">
-          <svg class="canSvg" viewBox="66 60 348 620" role="img" aria-label="Hybrid 250 ml can, pack concept">
-            <defs>
-              <linearGradient id="cgBody" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" style="stop-color:var(--can-1)"/>
-                <stop offset=".06" style="stop-color:var(--can-2)"/>
-                <stop offset=".22" style="stop-color:var(--can-3)"/>
-                <stop offset=".34" style="stop-color:var(--can-4)"/>
-                <stop offset=".44" style="stop-color:var(--can-3)"/>
-                <stop offset=".62" style="stop-color:var(--can-5)"/>
-                <stop offset=".82" style="stop-color:var(--can-2)"/>
-                <stop offset=".93" style="stop-color:var(--can-6)"/>
-                <stop offset="1" style="stop-color:var(--can-1)"/>
-              </linearGradient>
-              <linearGradient id="cgBand" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" style="stop-color:var(--band-1)"/>
-                <stop offset=".06" style="stop-color:var(--band-2)"/>
-                <stop offset=".22" style="stop-color:var(--band-3)"/>
-                <stop offset=".34" style="stop-color:var(--band-4)"/>
-                <stop offset=".44" style="stop-color:var(--band-3)"/>
-                <stop offset=".62" style="stop-color:var(--band-5)"/>
-                <stop offset=".82" style="stop-color:var(--band-2)"/>
-                <stop offset=".93" style="stop-color:var(--band-6)"/>
-                <stop offset="1" style="stop-color:var(--band-1)"/>
-              </linearGradient>
-              <linearGradient id="cgLid" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#77756C"/>
-                <stop offset=".22" stop-color="#A9A69B"/>
-                <stop offset=".5" stop-color="#8B8980"/>
-                <stop offset=".74" stop-color="#B0ADA2"/>
-                <stop offset="1" stop-color="#7D7B72"/>
-              </linearGradient>
-              <linearGradient id="cgHi" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
-                <stop offset=".5" stop-color="#ffffff" stop-opacity="1"/>
-                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="cgV" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#000000" stop-opacity=".34"/>
-                <stop offset=".1" stop-color="#000000" stop-opacity=".06"/>
-                <stop offset=".2" stop-color="#000000" stop-opacity="0"/>
-                <stop offset=".84" stop-color="#000000" stop-opacity="0"/>
-                <stop offset="1" stop-color="#000000" stop-opacity=".34"/>
-              </linearGradient>
-              <linearGradient id="cgBase" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" style="stop-color:var(--can-1)"/>
-                <stop offset=".3" style="stop-color:var(--can-3)"/>
-                <stop offset=".58" style="stop-color:var(--can-2)"/>
-                <stop offset="1" style="stop-color:var(--can-1)"/>
-              </linearGradient>
-              <radialGradient id="cgShadow" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#000000" stop-opacity=".5"/>
-                <stop offset=".45" stop-color="#000000" stop-opacity=".22"/>
-                <stop offset="1" stop-color="#000000" stop-opacity="0"/>
-              </radialGradient>
-              <filter id="cgBlurS" filterUnits="userSpaceOnUse" x="120" y="60" width="260" height="580">
-                <feGaussianBlur stdDeviation="5"/>
-              </filter>
-              <filter id="cgBlurM" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="700">
-                <feGaussianBlur stdDeviation="6"/>
-              </filter>
-              <filter id="cgBlurX" filterUnits="userSpaceOnUse" x="120" y="60" width="260" height="580">
-                <feGaussianBlur stdDeviation="2.5"/>
-              </filter>
-              <clipPath id="cgClip">
-                <path d="M130,164 C130,134 134,116 146,108 L146,104 L334,104 L334,108 C346,116 350,134 350,164 L350,584 C350,598 344,606 330,606 L150,606 C136,606 130,598 130,584 Z"/>
-              </clipPath>
-            </defs>
-          
-            <ellipse cx="240" cy="628" rx="148" ry="22" fill="url(#cgShadow)"/>
-            <ellipse cx="240" cy="608" rx="96" ry="10" fill="#000000" opacity=".3" filter="url(#cgBlurM)"/>
-          
-            <g clip-path="url(#cgClip)">
-              <path d="M130,164 C130,134 134,116 146,108 L146,104 L334,104 L334,108 C346,116 350,134 350,164 L350,584 C350,598 344,606 330,606 L150,606 C136,606 130,598 130,584 Z" fill="url(#cgBody)"/>
-              <rect class="can-band" x="118" y="300" width="244" height="120" fill="url(#cgBand)"/>
-              <rect class="can-edge can-edge--t" x="118" y="300" width="244" height="2" fill="#000000" opacity=".13"/>
-              <rect class="can-edge can-edge--b" x="118" y="418" width="244" height="2" fill="#000000" opacity=".13"/>
-              <text class="can-word" x="240" y="366" text-anchor="middle" fill="var(--band-ink)" font-family="'Instrument Serif',Georgia,serif" font-size="44">HYBRID</text>
-              <rect class="can-hi-wide" x="130" y="100" width="220" height="510" fill="url(#cgHi)" opacity=".16"/>
-              <rect class="can-hi-streak" x="198" y="100" width="18" height="510" fill="#ffffff" opacity=".18" filter="url(#cgBlurS)"/>
-              <rect class="can-hi-bounce" x="332" y="120" width="9" height="470" fill="#ffffff" opacity=".1" filter="url(#cgBlurS)"/>
-              <rect x="130" y="100" width="220" height="510" fill="url(#cgV)"/>
-              <ellipse cx="240" cy="112" rx="96" ry="14" fill="#000000" opacity=".35" filter="url(#cgBlurM)"/>
-            </g>
-          
-            <ellipse cx="240" cy="104" rx="100" ry="13.6" fill="var(--rim-2)"/>
-            <ellipse cx="240" cy="103.2" rx="100" ry="13.6" fill="none" stroke="var(--rim-1)" stroke-width="1.4" opacity=".95"/>
-            <ellipse cx="240" cy="104.6" rx="93" ry="11.4" fill="var(--rim-inner)"/>
-            <ellipse cx="240" cy="105" rx="87" ry="9.4" fill="url(#cgLid)"/>
-            <ellipse cx="240" cy="105" rx="87" ry="9.4" fill="none" stroke="#000000" stroke-opacity=".22" stroke-width=".9"/>
-            <ellipse cx="226" cy="101" rx="34" ry="4.4" fill="#ffffff" opacity=".16"/>
-            <g class="can-tab">
-              <rect x="215" y="99.4" width="46" height="10.2" rx="5.1" fill="var(--rim-3)"/>
-              <rect x="215" y="99.4" width="46" height="10.2" rx="5.1" fill="none" stroke="#000000" stroke-opacity=".2" stroke-width=".7"/>
-              <rect x="215.8" y="100" width="44.4" height="3.6" rx="1.8" fill="#ffffff" opacity=".3"/>
-              <ellipse cx="238" cy="104.5" rx="4.6" ry="2.6" fill="var(--rim-inner)"/>
-            </g>
-          
-            <ellipse cx="240" cy="604" rx="109" ry="9" fill="url(#cgBase)" opacity=".95"/>
-            <path d="M131,596 C132,603 140,607 152,607 L328,607 C340,607 348,603 349,596" fill="none" stroke="#C8C5BA" stroke-width="1.6" opacity=".55"/>
-          </svg>
+          <canvas class="can3d" aria-label="The Hybrid can in 3D. Drag or swipe sideways to spin it."></canvas>
         </div>
         <p class="caption">Pack concept, drawn not photographed. Artwork and photography to follow.</p>
       </div>
@@ -733,13 +637,14 @@ input[type=range].hy-range{width:100%}
 }
 </script>
 <script>
-/* Hybrid can — settings loader and renderer. Runs on every visit. */
+/* Hybrid can — settings loader and 3D renderer. Runs on every visit. */
 (function(){
   'use strict';
-  var BODY_TOP = 150, BODY_BOT = 606, BODY_H = BODY_BOT - BODY_TOP;
 
+  var TAU = Math.PI * 2;
   var DEFAULTS = { can: { body: '#2C110C', band: '#D7BC7F', bandHeight: 22, finish: 'matte' } };
 
+  /* ---------- colour helpers ---------- */
   function isObj(v){ return v && typeof v === 'object' && !Array.isArray(v); }
   function merge(a, b){
     var o = {}, k;
@@ -772,29 +677,422 @@ input[type=range].hy-range{width:100%}
     var c = rgb(h);
     return (0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]) / 255;
   }
+  function ink(h){ return h; }
 
+  /* ---------- finish model ---------- */
   var FINISH = {
-    matte: { wide: .07, streak: 0,   bounce: 0,   sw: 26, blur: 'cgBlurS', lift: .16 },
-    satin: { wide: .16, streak: .16, bounce: .08, sw: 20, blur: 'cgBlurS', lift: .28 },
-    gloss: { wide: .23, streak: .38, bounce: .18, sw: 13, blur: 'cgBlurX', lift: .34 }
+    matte: { amb: .62, diff: .34, spec: .05, pow: 7,  wide: .10, rim: .10, edge: .40 },
+    satin: { amb: .60, diff: .42, spec: .16, pow: 20, wide: .16, rim: .16, edge: .38 },
+    gloss: { amb: .58, diff: .50, spec: .30, pow: 46, wide: .20, rim: .22, edge: .36 }
   };
 
+  /* ---------- unwrapped label texture ---------- */
+  var TW = 1600, TH = 600;
+
+  function labelTexture(s){
+    var cv = document.createElement('canvas');
+    cv.width = TW; cv.height = TH;
+    var g = cv.getContext('2d');
+    var body = norm(s.can.body) || DEFAULTS.can.body;
+    var band = norm(s.can.band) || DEFAULTS.can.band;
+
+    var bg = g.createLinearGradient(0, 0, 0, TH);
+    bg.addColorStop(0, mix(body, '#fff', .12));
+    bg.addColorStop(.10, mix(body, '#fff', .05));
+    bg.addColorStop(.55, body);
+    bg.addColorStop(.94, mix(body, '#000', .16));
+    bg.addColorStop(1, mix(body, '#000', .30));
+    g.fillStyle = bg;
+    g.fillRect(0, 0, TW, TH);
+
+    var pct = Number(s.can.bandHeight);
+    if (!isFinite(pct)) pct = DEFAULTS.can.bandHeight;
+    pct = Math.max(0, Math.min(60, pct));
+    var h = pct / 100 * TH;
+    var top = (TH - h) / 2;
+
+    if (h > 1.5) {
+      var lg = g.createLinearGradient(0, top, 0, top + h);
+      lg.addColorStop(0, mix(band, '#000', .16));
+      lg.addColorStop(.08, mix(band, '#000', .02));
+      lg.addColorStop(.45, mix(band, '#fff', .04));
+      lg.addColorStop(.85, band);
+      lg.addColorStop(1, mix(band, '#000', .18));
+      g.fillStyle = lg;
+      g.fillRect(0, top, TW, h);
+
+      g.fillStyle = mix(band, '#000', .40);
+      g.fillRect(0, top, TW, Math.max(1, h * .012));
+      g.fillRect(0, top + h - Math.max(1, h * .012), TW, Math.max(1, h * .012));
+
+      var fs = Math.min(h * .60, 158);
+      if (h > 40) {
+        var fill = lum(band) > .52 ? mix(body, '#000', .18) : mix(band, '#fff', .88);
+        drawWord(g, 'HYBRID', 0, top + h / 2, fs, fill);
+        drawWord(g, 'HYBRID', TW, top + h / 2, fs, fill);
+        drawWord(g, 'HYBRID', TW * .5, top + h / 2, fs, fill);
+      }
+    }
+    return cv;
+  }
+
+  function drawWord(g, word, cx, cy, fs, fill){
+    g.save();
+    g.font = '400 ' + fs.toFixed(1) + 'px "Instrument Serif", "Times New Roman", Georgia, serif';
+    g.textBaseline = 'middle';
+    g.textAlign = 'left';
+    g.fillStyle = fill;
+    var gap = fs * .17, i, w, total = 0, widths = [];
+    for (i = 0; i < word.length; i++) { w = g.measureText(word[i]).width; widths.push(w); total += w; }
+    total += gap * (word.length - 1);
+    var x = cx - total / 2;
+    for (i = 0; i < word.length; i++) {
+      g.fillText(word[i], x, cy);
+      x += widths[i] + gap;
+    }
+    g.restore();
+  }
+
+  /* ---------- 3D instance ---------- */
+  var instances = [];
+
+  function Instance(host){
+    this.host = host;
+    this.canvas = document.createElement('canvas');
+    this.canvas.className = 'can3d';
+    this.canvas.setAttribute('role', 'img');
+    this.canvas.setAttribute('aria-label', 'The Hybrid can in 3D. Drag or swipe sideways to spin it.');
+    this.canvas.tabIndex = 0;
+    host.appendChild(this.canvas);
+    this.ctx = this.canvas.getContext('2d');
+    this.rot = -0.42;
+    this.vel = 0;
+    this.dragging = false;
+    this.lastX = 0;
+    this.lastT = 0;
+    this.idleAt = 0;
+    this.state = null;
+    this.tex = null;
+    this.texKey = '';
+    this.raf = 0;
+    this.live = true;
+    this.reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.bind();
+    this.start();
+  }
+
+  Instance.prototype.setState = function(s){
+    var key = [s.can.body, s.can.band, s.can.bandHeight, s.can.finish].join('|');
+    this.state = s;
+    if (key !== this.texKey) { this.texKey = key; this.tex = null; }
+    if (!this.raf) this.render();
+  };
+
+  Instance.prototype.bind = function(){
+    var self = this, cv = this.canvas;
+
+    cv.addEventListener('pointerdown', function(ev){
+      if (ev.button !== undefined && ev.button !== 0 && ev.pointerType === 'mouse') return;
+      self.dragging = true;
+      self.vel = 0;
+      self.lastX = ev.clientX;
+      self.lastT = ev.timeStamp || Date.now();
+      self.idleAt = 0;
+      cv.classList.add('is-dragging');
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+    });
+
+    cv.addEventListener('pointermove', function(ev){
+      if (!self.dragging) return;
+      var now = ev.timeStamp || Date.now();
+      var dx = ev.clientX - self.lastX;
+      var dt = Math.max(8, now - self.lastT);
+      self.lastX = ev.clientX;
+      self.lastT = now;
+      var d = -dx * 0.0085;
+      self.rot += d;
+      self.vel = Math.max(-0.12, Math.min(0.12, (d / dt) * 16));
+    });
+
+    function end(){
+      if (!self.dragging) return;
+      self.dragging = false;
+      self.idleAt = (window.performance ? performance.now() : Date.now());
+      self.canvas.classList.remove('is-dragging');
+    }
+    cv.addEventListener('pointerup', end);
+    cv.addEventListener('pointercancel', end);
+    cv.addEventListener('pointerleave', function(ev){ if (ev.pointerType === 'mouse') end(); });
+
+    cv.addEventListener('keydown', function(ev){
+      if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        self.vel = 0;
+        self.rot += (ev.key === 'ArrowLeft' ? -0.16 : 0.16);
+        self.idleAt = (window.performance ? performance.now() : Date.now());
+      }
+    });
+
+    // only animate while the frame is on screen
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function(entries){
+        for (var i = 0; i < entries.length; i++) {
+          self.live = entries[i].isIntersecting;
+          if (self.live) self.start(); else self.stop();
+        }
+      }, { rootMargin: '120px' });
+      io.observe(this.host);
+    }
+    window.addEventListener('resize', function(){ self.render(); });
+  };
+
+  Instance.prototype.start = function(){
+    if (this.raf || !this.live) return;
+    var self = this;
+    function tick(now){
+      self.raf = requestAnimationFrame(tick);
+      var still = self.dragging ? 0 : now - self.idleAt;
+      if (!self.dragging) {
+        if (Math.abs(self.vel) > 0.00025) {
+          self.rot += self.vel;
+          self.vel *= 0.93;
+        } else if (!self.reduce && still > 2600) {
+          self.rot += 0.0009;
+        }
+      }
+      self.render();
+    }
+    this.raf = requestAnimationFrame(tick);
+  };
+
+  Instance.prototype.stop = function(){
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+  };
+
+  Instance.prototype.render = function(){
+    var cv = this.canvas, ctx = this.ctx, host = this.host;
+    var w = cv.clientWidth || host.clientWidth;
+    var h = cv.clientHeight || host.clientHeight;
+    if (!w || !h) return;
+    var s = this.state || merge(DEFAULTS, {});
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var f = FINISH[s.can.finish] || FINISH.satin;
+    var top = h * 0.095;
+    var bot = h * 0.905;
+    var H = bot - top;
+    var R = Math.min(w * 0.232, H / 4.85);
+    var cx = w / 2;
+    var ry = R * 0.17;
+
+    if (!this.tex) this.tex = labelTexture(s);
+    var tex = this.tex;
+
+    // stage shadow: wide ambient pool plus a tight contact shadow
+    var sh = ctx.createRadialGradient(cx, bot + ry * .45, R * .1, cx, bot + ry * .45, R * 1.9);
+    sh.addColorStop(0, 'rgba(0,0,0,.50)');
+    sh.addColorStop(.42, 'rgba(0,0,0,.20)');
+    sh.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = sh;
+    ctx.beginPath();
+    ctx.ellipse(cx, bot + ry * .45, R * 1.9, ry * 1.9, 0, 0, TAU);
+    ctx.fill();
+    var ch = ctx.createRadialGradient(cx, bot + ry * .1, R * .05, cx, bot + ry * .1, R * 1.05);
+    ch.addColorStop(0, 'rgba(0,0,0,.55)');
+    ch.addColorStop(.7, 'rgba(0,0,0,.18)');
+    ch.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = ch;
+    ctx.beginPath();
+    ctx.ellipse(cx, bot + ry * .1, R * 1.05, ry * 1.05, 0, 0, TAU);
+    ctx.fill();
+
+    // body: unwrap the label across the visible half-cylinder
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(cx - R, top, R * 2, H);
+    ctx.clip();
+
+    var N = w < 420 ? 150 : 220, i, a0, a1, am, phi, u, srcW, srcX, x0, x1;
+    for (i = 0; i < N; i++) {
+      a0 = -1 + 2 * i / N;
+      a1 = -1 + 2 * (i + 1) / N;
+      am = (a0 + a1) / 2;
+      phi = Math.asin(Math.max(-1, Math.min(1, am)));
+      u = (this.rot + phi) / TAU;
+      u = u - Math.floor(u);
+      srcW = Math.max(1, (1 / TAU) * (2 / N) / Math.sqrt(Math.max(1e-4, 1 - am * am)) * TW);
+      srcX = u * TW - srcW / 2;
+      x0 = cx + a0 * R;
+      x1 = cx + a1 * R;
+      drawWrap(ctx, tex, srcX, srcW, x0, top, (x1 - x0) + 0.7, H);
+    }
+
+    // shading: light from the upper left, dark falloff to both edges
+    var lightPhi = -0.62, specPhi = -0.46;
+    var grd = ctx.createLinearGradient(cx - R, 0, cx + R, 0);
+    var stops = 140, k;
+    for (k = 0; k <= stops; k++) {
+      var a = -1 + 2 * k / stops;
+      var ph = Math.asin(Math.max(-1, Math.min(1, a)));
+      var diff = Math.max(0, Math.cos(ph - lightPhi));
+      var shade = f.amb + f.diff * diff * diff;
+      var edge = (1 - f.edge) + f.edge * Math.pow(Math.cos(ph), .45);
+      var lv = shade * edge;
+      var spec = f.spec * Math.pow(Math.max(0, Math.cos(ph - specPhi)), f.pow)
+               + f.wide * Math.pow(Math.max(0, Math.cos(ph - specPhi)), 2.2);
+      var total = lv + spec;
+      var col = (total >= 1)
+        ? 'rgba(255,255,255,' + Math.min(.34, total - 1).toFixed(3) + ')'
+        : 'rgba(0,0,0,' + Math.min(.9, (1 - total)).toFixed(3) + ')';
+      grd.addColorStop(k / stops, col);
+    }
+    ctx.fillStyle = grd;
+    ctx.fillRect(cx - R, top, R * 2, H);
+
+    // rim light down the right edge
+    var rg = ctx.createLinearGradient(cx + R * .70, 0, cx + R, 0);
+    rg.addColorStop(0, 'rgba(255,255,255,0)');
+    rg.addColorStop(.55, 'rgba(255,255,255,' + (f.rim * .45).toFixed(3) + ')');
+    rg.addColorStop(1, 'rgba(255,255,255,' + f.rim.toFixed(3) + ')');
+    ctx.fillStyle = rg;
+    ctx.fillRect(cx + R * .70, top, R * .30, H);
+    ctx.restore();
+
+    // base: dark underside plus a thin bright edge where the can meets the stage
+    var gb = ctx.createLinearGradient(cx, bot - ry, cx, bot + ry);
+    gb.addColorStop(0, mix(s.can.body, '#000', .22));
+    gb.addColorStop(.55, mix(s.can.body, '#000', .42));
+    gb.addColorStop(1, mix(s.can.body, '#000', .58));
+    ctx.fillStyle = gb;
+    ctx.beginPath();
+    ctx.ellipse(cx, bot, R, ry * .95, 0, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.07)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(cx, bot, R * .97, ry * .9, 0, .10 * Math.PI, .90 * Math.PI);
+    ctx.stroke();
+
+    // lid: rim, countersink, score line, pull tab
+    var g1 = ctx.createLinearGradient(cx, top - ry, cx, top + ry);
+    g1.addColorStop(0, '#F6F4ED');
+    g1.addColorStop(.34, '#DDDAD0');
+    g1.addColorStop(.72, '#B3B0A6');
+    g1.addColorStop(1, '#8B8980');
+    ctx.fillStyle = g1;
+    ctx.beginPath();
+    ctx.ellipse(cx, top, R, ry, 0, 0, TAU);
+    ctx.fill();
+
+    var g2 = ctx.createLinearGradient(cx, top - ry * .55, cx, top + ry * .95);
+    g2.addColorStop(0, '#C6C3B9');
+    g2.addColorStop(.35, '#DAD7CD');
+    g2.addColorStop(1, '#9E9C93');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.ellipse(cx, top + ry * .16, R * .895, ry * .74, 0, 0, TAU);
+    ctx.fill();
+
+    ctx.strokeStyle = 'rgba(0,0,0,.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(cx, top + ry * .16, R * .895, ry * .74, 0, 0, TAU);
+    ctx.stroke();
+
+    // score line around the opening
+    ctx.strokeStyle = 'rgba(0,0,0,.10)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(cx - R * .04, top + ry * .18, R * .62, ry * .50, 0, 0, TAU);
+    ctx.stroke();
+
+    // pull tab, drawn squashed to sit on the lid plane
+    ctx.save();
+    ctx.translate(cx + R * .06, top + ry * .20);
+    ctx.scale(1, .34);
+    var plate = R * .62, ph = R * .40;
+    ctx.beginPath();
+    if (ctx.roundRect) { ctx.roundRect(-plate * .52, -ph * .5, plate, ph, ph * .46); }
+    else {
+      var x0 = -plate * .52, y0 = -ph * .5, w0 = plate, h0 = ph, r0 = ph * .46;
+      ctx.moveTo(x0 + r0, y0);
+      ctx.arcTo(x0 + w0, y0, x0 + w0, y0 + h0, r0);
+      ctx.arcTo(x0 + w0, y0 + h0, x0, y0 + h0, r0);
+      ctx.arcTo(x0, y0 + h0, x0, y0, r0);
+      ctx.arcTo(x0, y0, x0 + w0, y0, r0);
+      ctx.closePath();
+    }
+    var gt = ctx.createLinearGradient(0, -ph * .5, 0, ph * .5);
+    gt.addColorStop(0, 'rgba(252,251,246,.92)');
+    gt.addColorStop(.55, 'rgba(226,223,214,.82)');
+    gt.addColorStop(1, 'rgba(176,173,164,.85)');
+    ctx.fillStyle = gt;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.26)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+    // finger hole
+    ctx.beginPath();
+    ctx.arc(-plate * .22, 0, R * .105, 0, TAU);
+    ctx.fillStyle = 'rgba(120,118,110,.55)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.30)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    // rivet
+    ctx.beginPath();
+    ctx.arc(plate * .26, 0, R * .045, 0, TAU);
+    ctx.fillStyle = 'rgba(245,244,238,.9)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.18)';
+    ctx.stroke();
+    ctx.restore();
+
+    // rim highlight along the back of the lid
+    ctx.strokeStyle = 'rgba(255,255,255,.55)';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.ellipse(cx, top, R * .995, ry * .99, 0, 1.12 * Math.PI, 1.88 * Math.PI);
+    ctx.stroke();
+  };
+
+  function drawWrap(ctx, tex, srcX, srcW, dx, dy, dw, dh){
+    var W = tex.width;
+    srcX = ((srcX % W) + W) % W;
+    if (srcX + srcW <= W) {
+      ctx.drawImage(tex, srcX, 0, srcW, tex.height, dx, dy, dw, dh);
+    } else {
+      var w1 = W - srcX;
+      var f1 = w1 / srcW;
+      ctx.drawImage(tex, srcX, 0, w1, tex.height, dx, dy, dw * f1 + 0.5, dh);
+      ctx.drawImage(tex, 0, 0, srcW - w1, tex.height, dx + dw * f1 - 0.5, dy, dw * (1 - f1) + 0.5, dh);
+    }
+  }
+
+  /* ---------- settings ---------- */
   function apply(s){
     s = merge(DEFAULTS, s || {});
     var fin = FINISH[s.can.finish] ? s.can.finish : 'satin';
-    var f = FINISH[fin];
     var b = norm(s.can.body) || DEFAULTS.can.body;
     var d = norm(s.can.band) || DEFAULTS.can.band;
     var st = document.documentElement.style;
+    var lift = FINISH[fin].spec > .3 ? .34 : (FINISH[fin].spec > .12 ? .28 : .16);
+    var bl = (fin === 'gloss') ? .46 : .42;
 
     st.setProperty('--can-1', mix(b, '#000', .50));
     st.setProperty('--can-2', mix(b, '#000', .34));
     st.setProperty('--can-3', mix(b, '#fff', .10));
-    st.setProperty('--can-4', mix(b, '#fff', f.lift));
+    st.setProperty('--can-4', mix(b, '#fff', lift));
     st.setProperty('--can-5', mix(b, '#000', .15));
     st.setProperty('--can-6', mix(b, '#fff', .08));
 
-    var bl = (fin === 'gloss') ? .46 : .42;
     st.setProperty('--band-1', mix(d, '#000', bl));
     st.setProperty('--band-2', mix(d, '#000', .26));
     st.setProperty('--band-3', mix(d, '#fff', .05));
@@ -803,59 +1101,11 @@ input[type=range].hy-range{width:100%}
     st.setProperty('--band-6', mix(d, '#fff', .04));
     st.setProperty('--band-ink', lum(d) > .52 ? mix(b, '#000', .18) : mix(d, '#fff', .88));
 
-    st.setProperty('--rim-1', '#EDEBE4');
-    st.setProperty('--rim-2', '#B9B6AC');
-    st.setProperty('--rim-3', '#8A887E');
-    st.setProperty('--rim-inner', '#6B6A62');
-
     st.setProperty('--stage-1', mix(b, '#fff', .09));
     st.setProperty('--stage-2', mix(b, '#000', .22));
     st.setProperty('--stage-3', mix(b, '#000', .52));
 
-    var pct = Number(s.can.bandHeight);
-    if (!isFinite(pct)) pct = DEFAULTS.can.bandHeight;
-    pct = Math.max(0, Math.min(60, pct));
-    var h = pct / 100 * BODY_H;
-    var top = BODY_TOP + (BODY_H - h) / 2;
-
-    var svgs = document.querySelectorAll('.canSvg');
-    for (var i = 0; i < svgs.length; i++) {
-      var svg = svgs[i];
-      var band = svg.querySelector('.can-band');
-      var et = svg.querySelector('.can-edge--t');
-      var eb = svg.querySelector('.can-edge--b');
-      var word = svg.querySelector('.can-word');
-      var wide = svg.querySelector('.can-hi-wide');
-      var streak = svg.querySelector('.can-hi-streak');
-      var bounce = svg.querySelector('.can-hi-bounce');
-
-      if (band) {
-        band.setAttribute('y', top.toFixed(1));
-        band.setAttribute('height', h.toFixed(1));
-        band.style.display = h > 1 ? '' : 'none';
-      }
-      if (et) { et.setAttribute('y', top.toFixed(1)); et.style.display = h > 1 ? '' : 'none'; }
-      if (eb) { eb.setAttribute('y', (top + h - 2).toFixed(1)); eb.style.display = h > 1 ? '' : 'none'; }
-      if (word) {
-        var fs = Math.min(h * 0.5, 58);
-        if (h > 34) {
-          word.style.display = '';
-          word.setAttribute('font-size', fs.toFixed(1));
-          word.setAttribute('y', (top + h / 2 + fs * 0.34).toFixed(1));
-          word.setAttribute('letter-spacing', (fs * 0.13).toFixed(1));
-        } else {
-          word.style.display = 'none';
-        }
-      }
-      if (wide) wide.setAttribute('opacity', f.wide);
-      if (streak) {
-        streak.setAttribute('opacity', f.streak);
-        streak.setAttribute('x', (fin === 'gloss' ? 204 : 196));
-        streak.setAttribute('width', f.sw);
-        streak.setAttribute('filter', 'url(#' + f.blur + ')');
-      }
-      if (bounce) bounce.setAttribute('opacity', f.bounce);
-    }
+    for (var i = 0; i < instances.length; i++) instances[i].setState(s);
     return s;
   }
 
@@ -865,9 +1115,20 @@ input[type=range].hy-range{width:100%}
     try { return JSON.parse(el.textContent || '{}') || {}; } catch (e) { return {}; }
   }
 
+  function attach(host){
+    var inst = new Instance(host);
+    instances.push(inst);
+    inst.setState(state);
+    return inst;
+  }
+
   var baked = readBaked();
   var state = apply(baked);
 
+  var hosts = document.querySelectorAll('.frame--can');
+  for (var hi = 0; hi < hosts.length; hi++) attach(hosts[hi]);
+
+  window.HybridCan3D = { attach: attach, instances: instances };
   window.HybridCan = {
     defaults: DEFAULTS,
     baked: baked,
@@ -876,8 +1137,20 @@ input[type=range].hy-range{width:100%}
     apply: apply,
     norm: norm,
     lum: lum,
-    mix: mix
+    mix: mix,
+    attach: attach,
+    instances: instances
   };
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function(){
+      for (var i = 0; i < instances.length; i++) {
+        instances[i].tex = null;
+        instances[i].texKey = '';
+        instances[i].render();
+      }
+    });
+  }
 })();
 
 </script>
@@ -961,8 +1234,7 @@ input[type=range].hy-range{width:100%}
   document.body.appendChild(fab);
 
   var preview = document.getElementById('hyPreview');
-  var src = document.querySelector('.frame--can .canSvg');
-  if (src) preview.appendChild(src.cloneNode(true));
+  if (window.HybridCan3D) window.HybridCan3D.attach(preview);
 
   var el = {
     body: document.getElementById('hyBody'),
@@ -1038,8 +1310,8 @@ input[type=range].hy-range{width:100%}
     return true;
   }
 
-  el.body.addEventListener('input', function(){ setColour('body', el.body.value); });
-  el.band.addEventListener('input', function(){ setColour('band', el.band.value); });
+  el.body.addEventListener('input', function(){ setColour('body', el.body.value); sync(); });
+  el.band.addEventListener('input', function(){ setColour('band', el.band.value); sync(); });
   el.bodyTxt.addEventListener('input', function(){ setColour('body', el.bodyTxt.value); });
   el.bandTxt.addEventListener('input', function(){ setColour('band', el.bandTxt.value); });
   el.bodyTxt.addEventListener('blur', function(){ sync(); });
