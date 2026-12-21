@@ -1187,8 +1187,12 @@ input[type=range].hy-range{width:100%}
         if (Math.abs(self.vel) > 0.00025) {
           self.rot += self.vel;
           self.vel *= 0.93;
-        } else if (!self.reduce && still > 2600) {
-          self.rot += 0.0009;
+        } else if (!self.reduce && still > 1400) {
+          /* settle back to the front label instead of drifting */
+          var target = Math.round(self.rot / TAU) * TAU;
+          var back = target - self.rot;
+          if (Math.abs(back) > 0.0004) self.rot += back * 0.055;
+          else self.rot = target;
         }
       }
       self.render();
